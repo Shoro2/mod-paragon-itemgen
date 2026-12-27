@@ -53,6 +53,7 @@ static float  conf_CursedChance    = 50.0f;   // the switch since 2026-10-29: 0 
 static float  conf_CursedChanceLevel0 = 0.5f; // the chance at Paragon level 0 ...
 static float  conf_CursedChanceCap    = 2.0f; // ... rising evenly to this at CapLevel and above
 static uint32 conf_CursedChanceCapLevel = 200;
+static float  conf_CursedChanceWorldTier = 2.0f; // times this in a raised copy of the open world
 static float  conf_CursedTalentScale = 0.04f; // the talent points shrink with the base (50 % -> 2 %: 1/25)
 static float  conf_CursedMultiplier = 1.5f;
 static uint32 conf_CursedVisualKit = 5765;
@@ -619,6 +620,10 @@ static float CursedChanceFor(Player const* player, CursedContext context)
         float const share = conf_CursedChanceCapLevel
             ? std::min(1.0f, static_cast<float>(level) / static_cast<float>(conf_CursedChanceCapLevel)) : 1.0f;
         chance = conf_CursedChanceLevel0 + (conf_CursedChanceCap - conf_CursedChanceLevel0) * share;
+
+        // The heroic world pays a better cursed chance (Map::GetWorldTier is 0 everywhere else, dungeons included)
+        if (Map const* map = player->FindMap(); map && map->GetWorldTier())
+            chance *= conf_CursedChanceWorldTier;
     }
 
     if (conf_CursedTalentBonus && player)
@@ -1331,6 +1336,7 @@ public:
         conf_CursedChanceLevel0 = sConfigMgr->GetOption<float>("ParagonItemGen.CursedChance.Level0", 0.5f);
         conf_CursedChanceCap    = sConfigMgr->GetOption<float>("ParagonItemGen.CursedChance.Cap", 2.0f);
         conf_CursedChanceCapLevel = sConfigMgr->GetOption<uint32>("ParagonItemGen.CursedChance.CapLevel", 200);
+        conf_CursedChanceWorldTier = std::max(0.0f, sConfigMgr->GetOption<float>("ParagonItemGen.CursedChance.WorldTier", 2.0f));
         conf_CursedTalentScale  = sConfigMgr->GetOption<float>("ParagonItemGen.CursedTalentScale", 0.04f);
         conf_CursedMultiplier = sConfigMgr->GetOption<float>("ParagonItemGen.CursedMultiplier", 1.5f);
         conf_CursedVisualKit  = sConfigMgr->GetOption<uint32>("ParagonItemGen.CursedVisualKit", 5765);

@@ -72,6 +72,9 @@ ParagonItemGen.CursedChance.Level0 = 0.5
 ParagonItemGen.CursedChance.Cap = 2.0
 ParagonItemGen.CursedChance.CapLevel = 200
 #
+# In the heroic world (a raised copy of the open world) the chance is multiplied by this.
+ParagonItemGen.CursedChance.WorldTier = 2.0
+#
 # Stat multiplier for cursed items (1.5 = 150% of max stat value)
 ParagonItemGen.CursedMultiplier = 1.5
 #
