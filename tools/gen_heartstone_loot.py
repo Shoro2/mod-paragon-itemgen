@@ -368,7 +368,8 @@ def render(rows, table_lines, notes, skipped, chronicle_shared):
     w("")
     for table in ("creature_loot_template", "gameobject_loot_template"):
         mine = sorted((r for r in rows.values() if r.table == table), key=lambda r: r.entry)
-        w("DELETE FROM `%s` WHERE `Item` = %d;" % (table, ITEM))
+        # only our own rows: mod-turtle-content adds the end bosses of its heroic versions itself (world_tier_1*.sql)
+        w("DELETE FROM `%s` WHERE `Item` = %d AND `Comment` = '%s';" % (table, ITEM, COMMENT))
         if not mine:
             w("")
             continue
@@ -381,7 +382,7 @@ def render(rows, table_lines, notes, skipped, chronicle_shared):
     # The Endless Chronicle's echoes (map 770, mod-endless-chronicle) borrow the loot ids of
     # the 25-man Onyxia, Yogg-Saron and Lich King; an echo is no raid's end boss, so the row
     # is refused to a looter on map 770 (CONDITION_MAPID 22, negated).
-    w("DELETE FROM `conditions` WHERE `SourceTypeOrReferenceId` = 1 AND `SourceEntry` = %d;" % ITEM)
+    w("DELETE FROM `conditions` WHERE `SourceTypeOrReferenceId` = 1 AND `SourceEntry` = %d AND `Comment` LIKE 'Tainted Heartstone: not from%%';" % ITEM)
     if chronicle_shared:
         w("INSERT INTO `conditions` (`SourceTypeOrReferenceId`, `SourceGroup`, `SourceEntry`, `SourceId`, "
           "`ElseGroup`, `ConditionTypeOrReference`, `ConditionTarget`, `ConditionValue1`, `ConditionValue2`, "

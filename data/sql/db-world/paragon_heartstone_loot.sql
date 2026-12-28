@@ -63,7 +63,7 @@
 --   item 920301 is not in item_template on the queried DB yet (the item SQL must be applied before the rows are useful)
 -- ============================================================================
 
-DELETE FROM `creature_loot_template` WHERE `Item` = 920301;
+DELETE FROM `creature_loot_template` WHERE `Item` = 920301 AND `Comment` = 'Tainted Heartstone (Cursed Altar)';
 INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`, `Comment`) VALUES
 (10184, 920301, 0, 100, 0, 1, 0, 10, 10, 'Tainted Heartstone (Cursed Altar)'),
 (15990, 920301, 0, 100, 0, 1, 0, 10, 10, 'Tainted Heartstone (Cursed Altar)'),
@@ -101,7 +101,7 @@ INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `Q
 (39944, 920301, 0, 100, 0, 1, 0, 10, 10, 'Tainted Heartstone (Cursed Altar)'),
 (39945, 920301, 0, 100, 0, 1, 0, 10, 10, 'Tainted Heartstone (Cursed Altar)');
 
-DELETE FROM `gameobject_loot_template` WHERE `Item` = 920301;
+DELETE FROM `gameobject_loot_template` WHERE `Item` = 920301 AND `Comment` = 'Tainted Heartstone (Cursed Altar)';
 INSERT INTO `gameobject_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`, `Comment`) VALUES
 (24524, 920301, 0, 100, 0, 1, 0, 1, 1, 'Tainted Heartstone (Cursed Altar)'),
 (24589, 920301, 0, 100, 0, 1, 0, 1, 1, 'Tainted Heartstone (Cursed Altar)'),
@@ -109,7 +109,7 @@ INSERT INTO `gameobject_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, 
 (26097, 920301, 0, 100, 0, 1, 0, 10, 10, 'Tainted Heartstone (Cursed Altar)'),
 (27993, 920301, 0, 100, 0, 1, 0, 1, 1, 'Tainted Heartstone (Cursed Altar)');
 
-DELETE FROM `conditions` WHERE `SourceTypeOrReferenceId` = 1 AND `SourceEntry` = 920301;
+DELETE FROM `conditions` WHERE `SourceTypeOrReferenceId` = 1 AND `SourceEntry` = 920301 AND `Comment` LIKE 'Tainted Heartstone: not from%';
 INSERT INTO `conditions` (`SourceTypeOrReferenceId`, `SourceGroup`, `SourceEntry`, `SourceId`, `ElseGroup`, `ConditionTypeOrReference`, `ConditionTarget`, `ConditionValue1`, `ConditionValue2`, `ConditionValue3`, `NegativeCondition`, `ErrorType`, `ErrorTextId`, `ScriptName`, `Comment`) VALUES
 (1, 33955, 920301, 0, 0, 22, 0, 770, 0, 0, 1, 0, 0, '', 'Tainted Heartstone: not from a Chronicle echo'),
 (1, 36538, 920301, 0, 0, 22, 0, 770, 0, 0, 1, 0, 0, '', 'Tainted Heartstone: not from a Chronicle echo'),
