@@ -68,9 +68,10 @@ amount = ceil(paragonLevel × ScalingFactor × QualityMultiplier),  cap 666
 
 Default ScalingFactor    = 0.5
 Default QualityMult      = 0.5 / 0.75 / 1.0 / 1.25 (uncommon/rare/epic/legendary)
-Default CursedChance     = 1.0 %
+Default cursed chance    = 0.5 % at Paragon level 0 to 2 % at 200, x2 in the heroic world
+                           (CursedChance itself is only the switch: 0 = off)
 Default CursedMultiplier = 1.5  (all stats × 1.5, capped at 666)
-Default CursedTalentBonus = 1  (Round E / WP6: FT aura tags 76002 craft / 76003 quest add percent points to CursedChance)
+Default CursedTalentBonus = 1  (FT aura tags 76002 craft / 76003 quest add value x CursedTalentScale 0.04 percent points)
 ```
 
 Random roll per slot from 1 to `amount`. Details and config options: [`functions.md`](https://github.com/Shoro2/share-public/blob/main/docs/World%20of%20Warcraft/module-repos/mod-paragon-itemgen/functions.md#configuration).
@@ -100,7 +101,7 @@ The DPS pool is selected automatically via `mainStat`.
 ## Architecture notes
 
 - Items with random properties ("of the Bear", etc.) are deliberately overwritten — Paragon stats are more valuable, the player gets a chat message.
-- BasePoints off-by-one: `Spell.dbc` stores `EffectBasePoints = real_value - 1`. Be aware when writing to `spell_dbc` — see [`share-public/docs/03-spell-system.md`](https://github.com/Shoro2/share-public/blob/main/docs/03-spell-system.md#off-by-one-basepoints).
+- BasePoints off-by-one: `Spell.dbc` stores `EffectBasePoints = real_value - 1`. Be aware when writing to `spell_dbc` — see [`share-public/docs/World of Warcraft/reference/03-spell-system.md`](https://github.com/Shoro2/share-public/blob/main/docs/World%20of%20Warcraft/reference/03-spell-system.md#off-by-one-basepoints).
 
 ## License
 
