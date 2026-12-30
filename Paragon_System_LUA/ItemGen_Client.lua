@@ -415,6 +415,11 @@ panelEmpty:SetText("No cursed item equipped. Cursed items carry one passive each
 local panelCount = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
 panelCount:SetPoint("BOTTOM", 0, 20)
 
+-- 900000-900005 = the stat passives: their copies add up, every other passive counts once (operator 2026-12-30)
+local function CopiesAddUp(spellId)
+	return spellId ~= nil and spellId >= 900000 and spellId <= 900005
+end
+
 local rows = {}
 for i = 1, PANEL_ROWS do
 	local row = CreateFrame("Button", nil, panel)
@@ -423,7 +428,7 @@ for i = 1, PANEL_ROWS do
 	row:SetPoint("RIGHT", -16, 0)
 
 	-- red behind every copy of a passive but the first (operator 2026-10-31: "wenn etwas mehrfach vorhanden
-	-- ist soll alles bis auf eins des spells rot hinterlegt sein")
+	-- ist soll alles bis auf eins des spells rot hinterlegt sein"); not behind stat passives, which add up
 	row.dup = row:CreateTexture(nil, "BACKGROUND")
 	row.dup:SetAllPoints()
 	row.dup:SetTexture(0.75, 0.05, 0.05, 0.45)
@@ -453,12 +458,9 @@ for i = 1, PANEL_ROWS do
 			GameTooltip:SetInventoryItem("player", self.invSlot)
 		end
 		if self.isDuplicate then
-			-- 900000-900005 = the stat passives: their copies add up, every other passive counts once
-			if self.spellId and self.spellId >= 900000 and self.spellId <= 900005 then
-				GameTooltip:AddLine("Also on another slot: the percentages add up.", 1, 0.82, 0)
-			else
-				GameTooltip:AddLine("Already active on another slot: this copy adds nothing.", 1, 0.25, 0.25)
-			end
+			GameTooltip:AddLine("Already active on another slot: this copy adds nothing.", 1, 0.25, 0.25)
+		elseif self.isStacked then
+			GameTooltip:AddLine("Also on another slot: the percentages add up.", 1, 0.82, 0)
 		end
 		GameTooltip:Show()
 	end)
@@ -468,7 +470,7 @@ for i = 1, PANEL_ROWS do
 end
 
 UpdatePassivePanel = function()
-	local n, passives = 0, 0
+	local n, active, idle = 0, 0, 0
 	local seen = {}   -- passive (spell id, else name) -> already listed
 	for invSlot = 1, 19 do
 		local data = equipCache[invSlot]
@@ -478,13 +480,17 @@ UpdatePassivePanel = function()
 			row.invSlot = invSlot
 			row.spellId = data.passiveSpell
 			local key = data.passiveSpell or data.passiveName
-			row.isDuplicate = key ~= nil and seen[key] == true
-			if key then seen[key] = true end
+			local again = key ~= nil and seen[key] == true
+			row.isStacked = again and CopiesAddUp(data.passiveSpell)
+			row.isDuplicate = again and not row.isStacked
+			if key then
+				seen[key] = true
+				if row.isDuplicate then idle = idle + 1 else active = active + 1 end
+			end
 			if row.isDuplicate then row.dup:Show() else row.dup:Hide() end
 			row.slot:SetText(SLOT_NAMES[invSlot] or "")
 			local icon = data.passiveSpell and select(3, GetSpellInfo(data.passiveSpell))
 			if data.passiveName then
-				passives = passives + 1
 				row.name:SetText(COLOR_PASSIVE .. data.passiveName .. COLOR_RESET)
 				row.icon:SetTexture(icon or "Interface\\Icons\\Spell_Shadow_CurseOfTounges")
 			else
@@ -496,11 +502,9 @@ UpdatePassivePanel = function()
 	end
 	for i = n + 1, PANEL_ROWS do rows[i]:Hide() end
 	if n == 0 then panelEmpty:Show() else panelEmpty:Hide() end
-	local unique = 0
-	for _ in pairs(seen) do unique = unique + 1 end
-	local text = unique == 1 and "1 passive active" or (unique .. " passives active")
-	if passives > unique then
-		text = text .. "  |cffff4040(" .. (passives - unique) .. " duplicate" .. (passives - unique == 1 and "" or "s") .. ")|r"
+	local text = active == 1 and "1 passive active" or (active .. " passives active")
+	if idle > 0 then
+		text = text .. "  |cffff4040(" .. idle .. " duplicate" .. (idle == 1 and "" or "s") .. ")|r"
 	end
 	panelCount:SetText(text)
 end

@@ -902,13 +902,13 @@ static bool ApplyParagonEnchantment(Player* player, Item* item, CursedContext co
             }
         }
         ChatHandler(player->GetSession()).PSendSysMessage(
-            "|cff8b00ff[Paragon]|r |cffff0000CURSED!|r Item enhanced with +{} stats ({}%% of max, Paragon Level {}). Passive: |cffa335ee{}|r",
+            "|cff8b00ff[Paragon]|r |cffff0000CURSED!|r Item enhanced with +{} stats ({}% of max, Paragon Level {}). Passive: |cffa335ee{}|r",
             staAmount, static_cast<int>(conf_CursedMultiplier * 100), paragonLevel, passiveName);
     }
     else if (isCursed)
     {
         ChatHandler(player->GetSession()).PSendSysMessage(
-            "|cff8b00ff[Paragon]|r |cffff0000CURSED!|r Item enhanced with +{} stats ({}%% of max, Paragon Level {}).",
+            "|cff8b00ff[Paragon]|r |cffff0000CURSED!|r Item enhanced with +{} stats ({}% of max, Paragon Level {}).",
             staAmount, static_cast<int>(conf_CursedMultiplier * 100), paragonLevel);
     }
     else
