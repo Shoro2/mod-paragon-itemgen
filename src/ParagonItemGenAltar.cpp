@@ -57,7 +57,9 @@
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "StringConvert.h"
 #include "StringFormat.h"
+#include "Tokenize.h"
 #include "WorldPacket.h"
 #include "WorldScript.h"
 #include "WorldSession.h"
@@ -82,6 +84,7 @@ namespace
         uint32 yield[6] = { 0, 0, 1, 5, 10, 1000 };
         uint32 cost[6] = { 0, 0, 10, 30, 100, 300 };
         uint32 materialCost[6] = { 0, 0, 1, 2, 5, 10 };
+        std::unordered_set<uint32> protectedItems;      // never a sacrifice
     };
 
     AltarConfig sAltarConf;
@@ -89,6 +92,12 @@ namespace
     uint32 QualityValue(uint32 const (&table)[6], uint32 quality)
     {
         return quality < 6 ? table[quality] : 0;
+    }
+
+    /// Cursed Essence for this item, 0 when the altar does not take it.
+    uint32 SacrificeValue(ItemTemplate const* proto)
+    {
+        return sAltarConf.protectedItems.count(proto->ItemId) ? 0 : QualityValue(sAltarConf.yield, proto->Quality);
     }
 
     // ------------------------------------------------------------
@@ -263,7 +272,7 @@ namespace
             uint32 const enchantId = SlotElevenEnchant(item);
             if (enchantId == PARAGON_ENCHANT_CURSED_ID || ParagonItemGenIsPassiveEnchant(enchantId))
             {
-                uint32 const yield = QualityValue(sAltarConf.yield, proto->Quality);
+                uint32 const yield = SacrificeValue(proto);
                 if (yield)
                 {
                     uint32 spellId = 0;
@@ -458,11 +467,11 @@ namespace
 
         ItemTemplate const* proto = item->GetTemplate();
         uint32 const enchantId = SlotElevenEnchant(item);
-        uint32 const yield = proto ? QualityValue(sAltarConf.yield, proto->Quality) : 0;
+        uint32 const yield = proto ? SacrificeValue(proto) : 0;
         if (!proto || (enchantId != PARAGON_ENCHANT_CURSED_ID && !ParagonItemGenIsPassiveEnchant(enchantId)))
             reason = "Only cursed items can be sacrificed.";
         else if (!yield)
-            reason = "The altar does not want an item of that quality.";
+            reason = "The altar does not want this item.";
         else if (!sObjectMgr->GetItemTemplate(PARAGON_ALTAR_TOKEN_ITEM))
             reason = "The altar has nothing to give (Cursed Essence is not installed).";
 
@@ -677,6 +686,12 @@ public:
         sAltarConf.materialCost[3] = sConfigMgr->GetOption<uint32>("ParagonItemGen.Altar.MaterialCost.Rare", 2);
         sAltarConf.materialCost[4] = sConfigMgr->GetOption<uint32>("ParagonItemGen.Altar.MaterialCost.Epic", 5);
         sAltarConf.materialCost[5] = sConfigMgr->GetOption<uint32>("ParagonItemGen.Altar.MaterialCost.Legendary", 10);
+
+        sAltarConf.protectedItems.clear();
+        std::string const protectedItems = sConfigMgr->GetOption<std::string>("ParagonItemGen.Altar.ProtectedItems", "");
+        for (std::string_view token : Acore::Tokenize(protectedItems, ',', false))
+            if (Optional<uint32> item = Acore::StringTo<uint32>(token))
+                sAltarConf.protectedItems.insert(*item);
 
         LOG_INFO("module", "ParagonItemGen: Altar config - Enable={}, Range={}, Yield=[{}, {}, {}, {}], Cost=[{}, {}, {}, {}], MaterialCost=[{}, {}, {}, {}]",
             sAltarConf.enable, sAltarConf.range,

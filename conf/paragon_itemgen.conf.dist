@@ -156,6 +156,10 @@ ParagonItemGen.Altar.Yield.Rare      = 5
 ParagonItemGen.Altar.Yield.Epic      = 10
 ParagonItemGen.Altar.Yield.Legendary = 1000
 
+# Items that cannot be sacrificed, whatever their quality: item ids, separated by commas (quest rewards that a
+# player gets only once, for example). They can still receive a passive.
+ParagonItemGen.Altar.ProtectedItems = ""
+
 # Cursed Essence a bind costs, by the quality of the TARGET item
 ParagonItemGen.Altar.Cost.Uncommon  = 10
 ParagonItemGen.Altar.Cost.Rare      = 30
