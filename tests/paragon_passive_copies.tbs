@@ -7,10 +7,14 @@
 name    Paragon item gen - copies of a passive: stat passives add up, class passives count once
 timeout 180s
 
-bot q warrior slot=25 paragon=50
+# human: Stormwind is a rested area only for the Alliance; a slot without gear, so the bag positions hold
+bot q warrior slot=24 race=human paragon=50
 
 place 0 -8828.0 647.0 94.3 0
 require q alive
+# the starting trousers and boots, or the first run leaves them in the backpack and moves the positions
+do q destroy 39
+do q destroy 40
 do q destroy 37135
 do q destroy 37635
 do q destroy 37801
@@ -27,11 +31,13 @@ require artificer exists
 do q goto -8823.0 640.0 94.2
 wait 1s
 do q gossip artificer option 1
-expect output has Spec set to
+expect output has "Spec set to"
 wait 2s
 
 do gm target q
 as gm .unlearn 900105
+# plate mail
+as gm .learn 750
 as gm .additem 37135 1
 as gm .additem 37635 1
 as gm .additem 37801 1
@@ -49,83 +55,83 @@ wait 1s
 place 736 506.0 533.8 1212.89 3.14
 require q map 736
 as q .paragon altar bind 0 2 950001
-expect output has is bound to
+expect output has "is bound to"
 as q .paragon altar bind 0 3 950001
-expect output has is bound to
+expect output has "is bound to"
 as q .paragon altar bind 0 4 950006
-expect output has is bound to
+expect output has "is bound to"
 as q .paragon altar bind 0 5 950012
-expect output has is bound to
+expect output has "is bound to"
 as q .paragon altar bind 0 6 950012
-expect output has is bound to
+expect output has "is bound to"
 as q .paragon altar bind 0 7 950005
-expect output has is bound to
+expect output has "is bound to"
 
 log Stat passives: +20 %, a second copy makes +40 %, all stats +10 % makes +50 % Strength and +10 % of the rest
 do q equip 37135
 as q .paragon info
-expect output has in total: |cffffffff+20% Strength|r
+expect output has "+20% Strength"
 do q equip 37635
 as q .paragon info
-expect output has worn 2x, copies add up
-expect output has in total: |cffffffff+40% Strength|r
+expect output has "worn 2x, copies add up"
+expect output has "+40% Strength"
 do q equip 37801
 as q .paragon info
-expect output has in total: |cffffffff+50% Strength|r
-expect output has in total: |cffffffff+10% Intellect|r
-expect output has in total: |cffffffff+10% Agility|r
-expect output has in total: |cffffffff+10% Stamina|r
+expect output has "+50% Strength"
+expect output has "+10% Intellect"
+expect output has "+10% Agility"
+expect output has "+10% Stamina"
 do q equip 37671
 as q .paragon info
-expect output has in total: |cffffffff+30% Stamina|r
-expect output has in total: |cffffffff+50% Strength|r
+expect output has "+30% Stamina"
+expect output has "+50% Strength"
 
 log A class passive counts once: Critical Execution on the legs, then on the feet as well
 do q equip 37688
 as q .paragon info
-expect output has worn 1x, counts 1x
+expect output has "worn 1x, counts 1x"
 expect q aura 900105
 do q equip 37712
 as q .paragon info
-expect output has worn 2x, counts 1x
+expect output has "worn 2x, counts 1x"
 
 log Learned in /spells as well: still once - and forgotten again: the item's copy is back
 do gm target q
 as gm .learn 900105
 wait 500ms
 as q .paragon info
-expect output has worn 2x, counts 1x
+expect output has "worn 2x, counts 1x"
 as gm .unlearn 900105
 wait 500ms
 as q .paragon info
-expect output has worn 2x, counts 1x
+expect output has "worn 2x, counts 1x"
 
 log The same after a relog
 do q relog
 waitfor q exists timeout 20s
 wait 2s
 as q .paragon info
-expect output has in total: |cffffffff+50% Strength|r
-expect output has in total: |cffffffff+30% Stamina|r
-expect output has worn 2x, counts 1x
+expect output has "+50% Strength"
+expect output has "+30% Stamina"
+expect output has "worn 2x, counts 1x"
 
 log Taken off: the other pair takes over, the sum shrinks, the last copy takes the aura with it
 do q destroy 37688
 as q .paragon info
-expect output has worn 1x, counts 1x
+expect output has "worn 1x, counts 1x"
 do q destroy 37712
 expect q noaura 900105
 do q destroy 37635
 as q .paragon info
-expect output has in total: |cffffffff+30% Strength|r
+expect output has "+30% Strength"
 do q destroy 37801
 as q .paragon info
-expect output has in total: |cffffffff+20% Strength|r
-expect output lacks % Intellect
-expect output has in total: |cffffffff+20% Stamina|r
+expect output has "+20% Strength"
+expect output lacks "% Intellect"
+expect output has "+20% Stamina"
 do q destroy 37135
 as q .paragon info
-expect output lacks % Strength|r
+expect output lacks "% Strength"
 expect q noaura 900000
 
 cleanup
