@@ -11,50 +11,50 @@
 -- Effect_1 3 = ITEM_ENCHANTMENT_TYPE_EQUIP_SPELL: the item casts EffectArg_1 on equip
 DELETE FROM `spellitemenchantment_dbc` WHERE `ID` BETWEEN 950007 AND 950297;
 INSERT INTO `spellitemenchantment_dbc` (`ID`, `Charges`, `Effect_1`, `Effect_2`, `Effect_3`, `EffectPointsMin_1`, `EffectPointsMin_2`, `EffectPointsMin_3`, `EffectPointsMax_1`, `EffectPointsMax_2`, `EffectPointsMax_3`, `EffectArg_1`, `EffectArg_2`, `EffectArg_3`, `Name_Lang_enUS`, `ItemVisual`, `Flags`, `Src_ItemID`, `Condition_Id`, `RequiredSkillID`, `RequiredSkillRank`, `MinLevel`) VALUES
-(950007, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900100, 0, 0, 'Passive: Mortal Strike: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950007, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900100, 0, 0, 'Passive: Mortal Strike: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950008, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900101, 0, 0, 'Passive: Mortal Strike: -2 sec Cooldown', 0, 0, 0, 0, 0, 0, 0),
-(950009, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900102, 0, 0, 'Passive: Overpower: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950009, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900102, 0, 0, 'Passive: Overpower: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950010, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900103, 0, 0, 'Passive: Mortal Strike: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950011, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900104, 0, 0, 'Passive: Overpower: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950012, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900105, 0, 0, 'Passive: Critical Execution', 0, 0, 0, 0, 0, 0, 0),
 (950013, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900107, 0, 0, 'Passive: Timed Attacks', 0, 0, 0, 0, 0, 0, 0),
 (950014, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900108, 0, 0, 'Passive: Whirlwind: Unlimited Targets', 0, 0, 0, 0, 0, 0, 0),
-(950015, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900109, 0, 0, 'Passive: Bloodthirst: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950015, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900109, 0, 0, 'Passive: Bloodthirst: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950016, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900110, 0, 0, 'Passive: Bloodthirst: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950017, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900111, 0, 0, 'Passive: Whirlwind: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950017, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900111, 0, 0, 'Passive: Whirlwind: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950018, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900112, 0, 0, 'Passive: Cleave: Unlimited Targets', 0, 0, 0, 0, 0, 0, 0),
 (950019, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900114, 0, 0, 'Passive: Whirly Attacks', 0, 0, 0, 0, 0, 0, 0),
 (950020, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900116, 0, 0, 'Passive: Bloody Whirlwind', 0, 0, 0, 0, 0, 0, 0),
 (950021, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900117, 0, 0, 'Passive: Speedy Bloodthirst', 0, 0, 0, 0, 0, 0, 0),
 (950022, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900118, 0, 0, 'Passive: Whirlwind: Overpower', 0, 0, 0, 0, 0, 0, 0),
 (950023, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900119, 0, 0, 'Passive: Whirlwind: Bloodthirst', 0, 0, 0, 0, 0, 0, 0),
-(950024, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900168, 0, 0, 'Passive: Revenge: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950024, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900168, 0, 0, 'Passive: Revenge: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950025, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900169, 0, 0, 'Passive: Revenge: Sweeping', 0, 0, 0, 0, 0, 0, 0),
 (950026, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900170, 0, 0, 'Passive: Thunder Clap: Rend and Sunder', 0, 0, 0, 0, 0, 0, 0),
-(950027, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900171, 0, 0, 'Passive: Thunder Clap: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950027, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900171, 0, 0, 'Passive: Thunder Clap: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950028, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900172, 0, 0, 'Passive: Devastate Lightning', 0, 0, 0, 0, 0, 0, 0),
 (950029, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900173, 0, 0, 'Passive: Block: Enhanced Thunder Clap', 0, 0, 0, 0, 0, 0, 0),
 (950030, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900200, 0, 0, 'Passive: Holy Shock: Burst', 0, 0, 0, 0, 0, 0, 0),
 (950031, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900201, 0, 0, 'Passive: Holy Shock: Radiance', 0, 0, 0, 0, 0, 0, 0),
 (950032, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900202, 0, 0, 'Passive: Holy Shock: Both Ways', 0, 0, 0, 0, 0, 0, 0),
-(950033, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900203, 0, 0, 'Passive: Holy Shock: +50% Effect', 0, 0, 0, 0, 0, 0, 0),
+(950033, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900203, 0, 0, 'Passive: Holy Shock: +25% Effect', 0, 0, 0, 0, 0, 0, 0),
 (950034, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900204, 0, 0, 'Passive: Consecration: Healing', 0, 0, 0, 0, 0, 0, 0),
 (950035, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900205, 0, 0, 'Passive: Consecration: Follows You', 0, 0, 0, 0, 0, 0, 0),
-(950036, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900206, 0, 0, 'Passive: Consecration: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950036, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900206, 0, 0, 'Passive: Consecration: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950037, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900207, 0, 0, 'Passive: Consecration: +5 sec Duration', 0, 0, 0, 0, 0, 0, 0),
 (950038, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900234, 0, 0, 'Passive: Consecration: Follows You', 0, 0, 0, 0, 0, 0, 0),
 (950039, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900235, 0, 0, 'Passive: Avenger''s Shield: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950040, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900236, 0, 0, 'Passive: Avenger''s Shield: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950040, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900236, 0, 0, 'Passive: Avenger''s Shield: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950041, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900237, 0, 0, 'Passive: Holy Shield: +99 Charges', 0, 0, 0, 0, 0, 0, 0),
-(950042, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900238, 0, 0, 'Passive: Holy Shield: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950042, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900238, 0, 0, 'Passive: Holy Shield: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950043, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900239, 0, 0, 'Passive: Avenger''s Shield: Consecration', 0, 0, 0, 0, 0, 0, 0),
 (950044, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900240, 0, 0, 'Passive: Judgement: Avenger''s Shield', 0, 0, 0, 0, 0, 0, 0),
 (950045, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900241, 0, 0, 'Passive: Judgement: -2 sec Cooldown', 0, 0, 0, 0, 0, 0, 0),
 (950046, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900268, 0, 0, 'Passive: Consecration: Follows You', 0, 0, 0, 0, 0, 0, 0),
 (950047, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900269, 0, 0, 'Passive: Judgement: -2 sec Cooldown', 0, 0, 0, 0, 0, 0, 0),
 (950048, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900270, 0, 0, 'Passive: Divine Storm: +6 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950049, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900271, 0, 0, 'Passive: Divine Storm: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
-(950050, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900272, 0, 0, 'Passive: Crusader Strike: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950049, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900271, 0, 0, 'Passive: Divine Storm: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950050, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900272, 0, 0, 'Passive: Crusader Strike: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950051, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900273, 0, 0, 'Passive: Crusader Strike: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950052, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900274, 0, 0, 'Passive: Exorcism Power', 0, 0, 0, 0, 0, 0, 0),
 (950053, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900500, 0, 0, 'Passive: Recovered Arrows', 0, 0, 0, 0, 0, 0, 0),
@@ -65,16 +65,16 @@ INSERT INTO `spellitemenchantment_dbc` (`ID`, `Charges`, `Effect_1`, `Effect_2`,
 (950058, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900533, 0, 0, 'Passive: Auto Shot: Ricochet', 0, 0, 0, 0, 0, 0, 0),
 (950059, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900566, 0, 0, 'Passive: Explosive Traps', 0, 0, 0, 0, 0, 0, 0),
 (950060, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900600, 0, 0, 'Passive: Energy: +50% Regeneration', 0, 0, 0, 0, 0, 0, 0),
-(950061, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900601, 0, 0, 'Passive: Mutilate: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
-(950062, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900602, 0, 0, 'Passive: Poisons: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950061, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900601, 0, 0, 'Passive: Mutilate: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950062, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900602, 0, 0, 'Passive: Poisons: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950063, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900603, 0, 0, 'Passive: Poison Nova', 0, 0, 0, 0, 0, 0, 0),
-(950064, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900633, 0, 0, 'Passive: Sinister Strike: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950064, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900633, 0, 0, 'Passive: Sinister Strike: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950065, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900634, 0, 0, 'Passive: Sinister Strike: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950066, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900635, 0, 0, 'Passive: Blade Flurry: 2 min Duration', 0, 0, 0, 0, 0, 0, 0),
 (950067, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900636, 0, 0, 'Passive: Blade Flurry: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950068, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900637, 0, 0, 'Passive: Energy: +50% Regeneration', 0, 0, 0, 0, 0, 0, 0),
 (950069, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900666, 0, 0, 'Passive: Energy: +50% Regeneration', 0, 0, 0, 0, 0, 0, 0),
-(950070, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900667, 0, 0, 'Passive: Hemorrhage: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950070, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900667, 0, 0, 'Passive: Hemorrhage: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950071, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900668, 0, 0, 'Passive: Hemorrhage: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950072, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900900, 0, 0, 'Passive: Power Word: Shield: Explosion', 0, 0, 0, 0, 0, 0, 0),
 (950073, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900901, 0, 0, 'Passive: Power Word: Shield: +50% Absorption', 0, 0, 0, 0, 0, 0, 0),
@@ -84,7 +84,7 @@ INSERT INTO `spellitemenchantment_dbc` (`ID`, `Charges`, `Effect_1`, `Effect_2`,
 (950077, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900967, 0, 0, 'Passive: Spreading Shadows', 0, 0, 0, 0, 0, 0, 0),
 (950078, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900300, 0, 0, 'Passive: Dancing Rune Weapon: Two Blades', 0, 0, 0, 0, 0, 0, 0),
 (950079, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900301, 0, 0, 'Passive: Dancing Rune Weapon: Double Cast', 0, 0, 0, 0, 0, 0, 0),
-(950080, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900302, 0, 0, 'Passive: Heart Strike: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950080, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900302, 0, 0, 'Passive: Heart Strike: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950081, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900303, 0, 0, 'Passive: Heart Strike: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950082, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900304, 0, 0, 'Passive: Death Coil Strikes', 0, 0, 0, 0, 0, 0, 0),
 (950083, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900333, 0, 0, 'Passive: Raise Dead: Frost Wyrm', 0, 0, 0, 0, 0, 0, 0),
@@ -106,7 +106,7 @@ INSERT INTO `spellitemenchantment_dbc` (`ID`, `Charges`, `Effect_1`, `Effect_2`,
 (950099, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900466, 0, 0, 'Passive: Totem Spirits', 0, 0, 0, 0, 0, 0, 0),
 (950100, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900467, 0, 0, 'Passive: Deep Reserves', 0, 0, 0, 0, 0, 0, 0),
 (950101, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900700, 0, 0, 'Passive: Deep Reserves', 0, 0, 0, 0, 0, 0, 0),
-(950102, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900701, 0, 0, 'Passive: Arcane Barrage: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950102, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900701, 0, 0, 'Passive: Arcane Barrage: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950103, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900702, 0, 0, 'Passive: Arcane Barrage: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950104, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900703, 0, 0, 'Passive: Arcane Blast: -50% Cast Time', 0, 0, 0, 0, 0, 0, 0),
 (950105, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900704, 0, 0, 'Passive: Arcane Blast: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
@@ -115,19 +115,19 @@ INSERT INTO `spellitemenchantment_dbc` (`ID`, `Charges`, `Effect_1`, `Effect_2`,
 (950108, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900707, 0, 0, 'Passive: Evocation Power', 0, 0, 0, 0, 0, 0, 0),
 (950109, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900708, 0, 0, 'Passive: Emergency Mana Shield', 0, 0, 0, 0, 0, 0, 0),
 (950110, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900709, 0, 0, 'Passive: Blink: To Your Target', 0, 0, 0, 0, 0, 0, 0),
-(950111, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900733, 0, 0, 'Passive: Fireball: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950111, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900733, 0, 0, 'Passive: Fireball: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950112, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900734, 0, 0, 'Passive: Fireball: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950113, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900735, 0, 0, 'Passive: Pyroblast: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950114, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900736, 0, 0, 'Passive: Pyroblast: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950114, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900736, 0, 0, 'Passive: Pyroblast: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950115, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900737, 0, 0, 'Passive: Fire Blast: Swift and Sure', 0, 0, 0, 0, 0, 0, 0),
 (950116, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900738, 0, 0, 'Passive: Pyroblast: Hot Streak', 0, 0, 0, 0, 0, 0, 0),
-(950117, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900766, 0, 0, 'Passive: Frostbolt: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950117, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900766, 0, 0, 'Passive: Frostbolt: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950118, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900767, 0, 0, 'Passive: Frostbolt: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950119, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900768, 0, 0, 'Passive: Ice Lance: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950119, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900768, 0, 0, 'Passive: Ice Lance: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950120, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900769, 0, 0, 'Passive: Ice Lance: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950121, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900770, 0, 0, 'Passive: Water Elemental: Permanent', 0, 0, 0, 0, 0, 0, 0),
 (950122, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900800, 0, 0, 'Passive: Shadow Eruption', 0, 0, 0, 0, 0, 0, 0),
-(950123, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900801, 0, 0, 'Passive: Corruption: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950123, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900801, 0, 0, 'Passive: Corruption: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950124, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900802, 0, 0, 'Passive: Spreading Affliction', 0, 0, 0, 0, 0, 0, 0),
 (950125, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900833, 0, 0, 'Passive: Metamorphosis: Feast', 0, 0, 0, 0, 0, 0, 0),
 (950126, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900834, 0, 0, 'Passive: Metamorphosis: Fel Vigor', 0, 0, 0, 0, 0, 0, 0),
@@ -137,14 +137,14 @@ INSERT INTO `spellitemenchantment_dbc` (`ID`, `Charges`, `Effect_1`, `Effect_2`,
 (950130, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900838, 0, 0, 'Passive: Felguard: Unlimited Cleave', 0, 0, 0, 0, 0, 0, 0),
 (950131, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900839, 0, 0, 'Passive: Felguard: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950132, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900866, 0, 0, 'Passive: Shadow Bolt: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950133, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900867, 0, 0, 'Passive: Shadow Bolt: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
-(950134, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900868, 0, 0, 'Passive: Chaos Bolt: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950133, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900867, 0, 0, 'Passive: Shadow Bolt: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950134, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900868, 0, 0, 'Passive: Chaos Bolt: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950135, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900869, 0, 0, 'Passive: Chaos Bolt: -2 sec Cooldown', 0, 0, 0, 0, 0, 0, 0),
 (950136, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900870, 0, 0, 'Passive: Chaos Bolt: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950137, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901000, 0, 0, 'Passive: Moonfire: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950138, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901001, 0, 0, 'Passive: Moonfire: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950138, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901001, 0, 0, 'Passive: Moonfire: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950139, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901002, 0, 0, 'Passive: Starfall: +50% Area', 0, 0, 0, 0, 0, 0, 0),
-(950140, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901003, 0, 0, 'Passive: Starfall: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950140, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901003, 0, 0, 'Passive: Starfall: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950141, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901004, 0, 0, 'Passive: Starfall: Starlight Reset', 0, 0, 0, 0, 0, 0, 0),
 (950142, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901005, 0, 0, 'Passive: Starfall: 10 Stacks', 0, 0, 0, 0, 0, 0, 0),
 (950143, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901033, 0, 0, 'Passive: Swipe (Bear): Bleed', 0, 0, 0, 0, 0, 0, 0),
@@ -154,7 +154,7 @@ INSERT INTO `spellitemenchantment_dbc` (`ID`, `Charges`, `Effect_1`, `Effect_2`,
 (950147, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901067, 0, 0, 'Passive: Summons: Healing Power', 0, 0, 0, 0, 0, 0, 0),
 (950148, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901068, 0, 0, 'Passive: Summons: Parting Bloom', 0, 0, 0, 0, 0, 0, 0),
 (950149, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901069, 0, 0, 'Passive: Thorns: Rejuvenation', 0, 0, 0, 0, 0, 0, 0),
-(950150, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901070, 0, 0, 'Passive: Heal over Time: +50%', 0, 0, 0, 0, 0, 0, 0),
+(950150, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901070, 0, 0, 'Passive: Heal over Time: +25%', 0, 0, 0, 0, 0, 0, 0),
 (950151, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901071, 0, 0, 'Passive: Heal over Time: Double Speed', 0, 0, 0, 0, 0, 0, 0),
 (950152, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901072, 0, 0, 'Passive: Deep Reserves', 0, 0, 0, 0, 0, 0, 0),
 (950153, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901101, 0, 0, 'Passive: Killing Blow: Recovery', 0, 0, 0, 0, 0, 0, 0),
@@ -164,19 +164,19 @@ INSERT INTO `spellitemenchantment_dbc` (`ID`, `Charges`, `Effect_1`, `Effect_2`,
 (950157, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900133, 0, 0, 'Passive: Whirlwind: Any Stance', 0, 0, 0, 0, 0, 0, 0),
 (950158, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901111, 0, 0, 'Passive: Empowered', 0, 0, 0, 0, 0, 0, 0),
 (950159, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900306, 0, 0, 'Passive: Bloodworm Burst', 0, 0, 0, 0, 0, 0, 0),
-(950160, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900334, 0, 0, 'Passive: Obliterate: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950160, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900334, 0, 0, 'Passive: Obliterate: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950161, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900335, 0, 0, 'Passive: Obliterate: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950162, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900336, 0, 0, 'Passive: Howling Blast: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950162, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900336, 0, 0, 'Passive: Howling Blast: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950163, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900337, 0, 0, 'Passive: Howling Blast: Diseases', 0, 0, 0, 0, 0, 0, 0),
 (950164, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900338, 0, 0, 'Passive: Lichborne: Leech', 0, 0, 0, 0, 0, 0, 0),
 (950165, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900340, 0, 0, 'Passive: Icy Talons: Frozen Strikes', 0, 0, 0, 0, 0, 0, 0),
 (950166, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900369, 0, 0, 'Passive: Ghoul Cleave', 0, 0, 0, 0, 0, 0, 0),
 (950167, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900371, 0, 0, 'Passive: Risen Army', 0, 0, 0, 0, 0, 0, 0),
 (950168, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900373, 0, 0, 'Passive: Death and Decay: Around You', 0, 0, 0, 0, 0, 0, 0),
-(950169, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900410, 0, 0, 'Passive: Lightning Bolt: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950169, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900410, 0, 0, 'Passive: Lightning Bolt: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950170, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900411, 0, 0, 'Passive: Lightning Bolt: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950171, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900412, 0, 0, 'Passive: Chain Lightning: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
-(950172, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900413, 0, 0, 'Passive: Lava Burst: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950171, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900412, 0, 0, 'Passive: Chain Lightning: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950172, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900413, 0, 0, 'Passive: Lava Burst: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950173, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900414, 0, 0, 'Passive: Lava Burst: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950174, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900415, 0, 0, 'Passive: Elemental Resonance', 0, 0, 0, 0, 0, 0, 0),
 (950175, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900418, 0, 0, 'Passive: Lightning Shield: Chain Lightning', 0, 0, 0, 0, 0, 0, 0),
@@ -188,29 +188,29 @@ INSERT INTO `spellitemenchantment_dbc` (`ID`, `Charges`, `Effect_1`, `Effect_2`,
 (950181, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900525, 0, 0, 'Passive: Second Pet', 0, 0, 0, 0, 0, 0, 0),
 (950182, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900537, 0, 0, 'Passive: Multi-Shot: Serpent Sting', 0, 0, 0, 0, 0, 0, 0),
 (950183, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900538, 0, 0, 'Passive: Chimera Shot: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950184, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900539, 0, 0, 'Passive: Chimera Shot: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950184, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900539, 0, 0, 'Passive: Chimera Shot: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950185, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900540, 0, 0, 'Passive: Running Aim', 0, 0, 0, 0, 0, 0, 0),
 (950186, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900568, 0, 0, 'Passive: Blade and Shot', 0, 0, 0, 0, 0, 0, 0),
 (950187, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900571, 0, 0, 'Passive: Raptor Strike: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950188, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900572, 0, 0, 'Passive: Raptor Strike: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950188, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900572, 0, 0, 'Passive: Raptor Strike: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950189, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900605, 0, 0, 'Passive: Mutilate: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950190, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900639, 0, 0, 'Passive: Adrenaline Rush: Unleashed', 0, 0, 0, 0, 0, 0, 0),
 (950191, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900642, 0, 0, 'Passive: Killing Spree: Fan of Knives', 0, 0, 0, 0, 0, 0, 0),
 (950192, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900670, 0, 0, 'Passive: Ambush: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950193, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900671, 0, 0, 'Passive: Ambush: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950193, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900671, 0, 0, 'Passive: Ambush: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950194, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900672, 0, 0, 'Passive: Shadow Dance: Flow', 0, 0, 0, 0, 0, 0, 0),
 (950195, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900674, 0, 0, 'Passive: Frontal Assault', 0, 0, 0, 0, 0, 0, 0),
 (950196, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900904, 0, 0, 'Passive: Atonement', 0, 0, 0, 0, 0, 0, 0),
 (950197, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900905, 0, 0, 'Passive: Smite: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950198, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900906, 0, 0, 'Passive: Smite: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950198, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900906, 0, 0, 'Passive: Smite: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950199, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900935, 0, 0, 'Passive: Holy Fire: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950200, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900936, 0, 0, 'Passive: Holy Fire: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950200, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900936, 0, 0, 'Passive: Holy Fire: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950201, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900937, 0, 0, 'Passive: Lightwell: Auto Renew', 0, 0, 0, 0, 0, 0, 0),
 (950202, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900938, 0, 0, 'Passive: Spirit of Redemption: Guardian', 0, 0, 0, 0, 0, 0, 0),
 (950203, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900941, 0, 0, 'Passive: Holy Nova: +50% Radius', 0, 0, 0, 0, 0, 0, 0),
 (950204, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900942, 0, 0, 'Passive: Holy Nova: Kindled Fire', 0, 0, 0, 0, 0, 0, 0),
-(950205, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900969, 0, 0, 'Passive: Shadow Word: Pain: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
-(950206, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900970, 0, 0, 'Passive: Mind Blast: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950205, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900969, 0, 0, 'Passive: Shadow Word: Pain: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950206, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900970, 0, 0, 'Passive: Mind Blast: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950207, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900971, 0, 0, 'Passive: Mind Blast: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950208, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900972, 0, 0, 'Passive: Shadowform: Soul Feast', 0, 0, 0, 0, 0, 0, 0),
 (950209, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900975, 0, 0, 'Passive: Shadowform: Lesser Tentacles', 0, 0, 0, 0, 0, 0, 0),
@@ -223,50 +223,50 @@ INSERT INTO `spellitemenchantment_dbc` (`ID`, `Charges`, `Effect_1`, `Effect_2`,
 (950216, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900873, 0, 0, 'Passive: Hellfire: Free Movement', 0, 0, 0, 0, 0, 0, 0),
 (950217, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900875, 0, 0, 'Passive: Rain of Fire: Around You', 0, 0, 0, 0, 0, 0, 0),
 (950218, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901006, 0, 0, 'Passive: Lunar Frenzy', 0, 0, 0, 0, 0, 0, 0),
-(950219, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901036, 0, 0, 'Passive: Swipe (Bear): +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950219, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901036, 0, 0, 'Passive: Swipe (Bear): +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950220, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901037, 0, 0, 'Passive: Thorns: Open Wounds', 0, 0, 0, 0, 0, 0, 0),
 (950221, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901039, 0, 0, 'Passive: Ursine Bulwark', 0, 0, 0, 0, 0, 0, 0),
-(950222, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901052, 0, 0, 'Passive: Swipe (Cat): +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950222, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901052, 0, 0, 'Passive: Swipe (Cat): +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950223, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901053, 0, 0, 'Passive: Frontal Assault', 0, 0, 0, 0, 0, 0, 0),
 (950224, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901054, 0, 0, 'Passive: Berserk: Unleashed', 0, 0, 0, 0, 0, 0, 0),
 (950225, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900213, 0, 0, 'Passive: Enlightened Heals', 0, 0, 0, 0, 0, 0, 0),
 (950226, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900214, 0, 0, 'Passive: Holy Shock: Light Erupts', 0, 0, 0, 0, 0, 0, 0),
 (950227, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900242, 0, 0, 'Passive: Wave of Light', 0, 0, 0, 0, 0, 0, 0),
-(950228, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900573, 0, 0, 'Passive: Traps: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950228, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900573, 0, 0, 'Passive: Traps: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950229, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900574, 0, 0, 'Passive: Random Traps', 0, 0, 0, 0, 0, 0, 0),
 (950230, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900575, 0, 0, 'Passive: Trap Echo', 0, 0, 0, 0, 0, 0, 0),
 (950231, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900606, 0, 0, 'Passive: Hunger for Blood: Contagion', 0, 0, 0, 0, 0, 0, 0),
 (950232, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900643, 0, 0, 'Passive: Fan of Knives: Serrated Blades', 0, 0, 0, 0, 0, 0, 0),
-(950233, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900907, 0, 0, 'Passive: Penance: +50% Healing', 0, 0, 0, 0, 0, 0, 0),
+(950233, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900907, 0, 0, 'Passive: Penance: +25% Healing', 0, 0, 0, 0, 0, 0, 0),
 (950234, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900908, 0, 0, 'Passive: Mana Burn: Burnt Reserve', 0, 0, 0, 0, 0, 0, 0),
 (950235, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900910, 0, 0, 'Passive: Inner Fire: Fifty Stacks', 0, 0, 0, 0, 0, 0, 0),
 (950236, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900912, 0, 0, 'Passive: Penance: Four More', 0, 0, 0, 0, 0, 0, 0),
-(950237, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900944, 0, 0, 'Passive: Holy Nova: +50% Damage and Healing', 0, 0, 0, 0, 0, 0, 0),
-(950238, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900945, 0, 0, 'Passive: Prayer of Mending: +50% Healing', 0, 0, 0, 0, 0, 0, 0),
+(950237, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900944, 0, 0, 'Passive: Holy Nova: +25% Damage and Healing', 0, 0, 0, 0, 0, 0, 0),
+(950238, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900945, 0, 0, 'Passive: Prayer of Mending: +25% Healing', 0, 0, 0, 0, 0, 0, 0),
 (950239, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900946, 0, 0, 'Passive: Prayer of Mending: Second Jump', 0, 0, 0, 0, 0, 0, 0),
 (950240, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900947, 0, 0, 'Passive: Divine Hymn: Waves of Light', 0, 0, 0, 0, 0, 0, 0),
 (950241, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900949, 0, 0, 'Passive: Spirit of Redemption: Spirit Casting', 0, 0, 0, 0, 0, 0, 0),
-(950242, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900977, 0, 0, 'Passive: Mind Sear: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950242, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900977, 0, 0, 'Passive: Mind Sear: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950243, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900978, 0, 0, 'Passive: Mind Flay: Quickened Flay', 0, 0, 0, 0, 0, 0, 0),
 (950244, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900980, 0, 0, 'Passive: Mind Sear: Three More', 0, 0, 0, 0, 0, 0, 0),
 (950245, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900981, 0, 0, 'Passive: Shadowfiend: Dark Pull', 0, 0, 0, 0, 0, 0, 0),
-(950246, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900309, 0, 0, 'Passive: Death Strike: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950246, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900309, 0, 0, 'Passive: Death Strike: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950247, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900310, 0, 0, 'Passive: Death Strike: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950248, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900311, 0, 0, 'Passive: Plague Retaliation', 0, 0, 0, 0, 0, 0, 0),
 (950249, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900312, 0, 0, 'Passive: Rune Tap: Shadow Power', 0, 0, 0, 0, 0, 0, 0),
-(950250, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900343, 0, 0, 'Passive: Frost Strike: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950250, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900343, 0, 0, 'Passive: Frost Strike: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950251, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900344, 0, 0, 'Passive: Frost Strike: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950252, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900345, 0, 0, 'Passive: Frost Wyrm: Frozen Breath', 0, 0, 0, 0, 0, 0, 0),
-(950253, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900375, 0, 0, 'Passive: Scourge Strike: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950253, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900375, 0, 0, 'Passive: Scourge Strike: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950254, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900376, 0, 0, 'Passive: Scourge Strike: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950255, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900377, 0, 0, 'Passive: Death Coil: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950255, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900377, 0, 0, 'Passive: Death Coil: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950256, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900378, 0, 0, 'Passive: Death Coil: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950257, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900379, 0, 0, 'Passive: Summon Gargoyle: Army', 0, 0, 0, 0, 0, 0, 0),
 (950258, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900380, 0, 0, 'Passive: Corpse Explosion: Corpse Blast', 0, 0, 0, 0, 0, 0, 0),
 (950259, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900381, 0, 0, 'Passive: Corpse Explosion: Corpse Worms', 0, 0, 0, 0, 0, 0, 0),
-(950260, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900441, 0, 0, 'Passive: Stormstrike: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950260, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900441, 0, 0, 'Passive: Stormstrike: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950261, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900442, 0, 0, 'Passive: Stormstrike: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950262, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900443, 0, 0, 'Passive: Lava Lash: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950262, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900443, 0, 0, 'Passive: Lava Lash: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950263, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900444, 0, 0, 'Passive: Lava Lash: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950264, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900445, 0, 0, 'Passive: Ghost Wolf: Storm Rush', 0, 0, 0, 0, 0, 0, 0),
 (950265, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900468, 0, 0, 'Passive: Healing Lightning', 0, 0, 0, 0, 0, 0, 0),
@@ -281,74 +281,74 @@ INSERT INTO `spellitemenchantment_dbc` (`ID`, `Charges`, `Effect_1`, `Effect_2`,
 (950274, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900745, 0, 0, 'Passive: Molten Armor: Flamestrike', 0, 0, 0, 0, 0, 0, 0),
 (950275, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900775, 0, 0, 'Passive: Ice Block: Ice Lance Barrage', 0, 0, 0, 0, 0, 0, 0),
 (950276, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900776, 0, 0, 'Passive: Ice Block: Detonation', 0, 0, 0, 0, 0, 0, 0),
-(950277, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900807, 0, 0, 'Passive: Curse of Agony: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
-(950278, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900808, 0, 0, 'Passive: Drain Life: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950277, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900807, 0, 0, 'Passive: Curse of Agony: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950278, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900808, 0, 0, 'Passive: Drain Life: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950279, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900809, 0, 0, 'Passive: Life Tap: Dark Tithe', 0, 0, 0, 0, 0, 0, 0),
 (950280, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900811, 0, 0, 'Passive: Drain Life: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950281, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900853, 0, 0, 'Passive: Shadow Cleave: Unlimited Targets', 0, 0, 0, 0, 0, 0, 0),
-(950282, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900854, 0, 0, 'Passive: Shadow Cleave: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950282, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900854, 0, 0, 'Passive: Shadow Cleave: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950283, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900855, 0, 0, 'Passive: Felhunter: Spell Shackles', 0, 0, 0, 0, 0, 0, 0),
 (950284, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900857, 0, 0, 'Passive: Demon Charge: Shockwave', 0, 0, 0, 0, 0, 0, 0),
-(950285, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900878, 0, 0, 'Passive: Soul Fire: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950285, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900878, 0, 0, 'Passive: Soul Fire: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950286, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900879, 0, 0, 'Passive: Soul Fire: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950287, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900880, 0, 0, 'Passive: Immolate: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
 (950288, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900881, 0, 0, 'Passive: Incinerate: Stoked Soul Fire', 0, 0, 0, 0, 0, 0, 0),
 (950289, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 900883, 0, 0, 'Passive: Shadow Bolt: Shadow Immolate', 0, 0, 0, 0, 0, 0, 0),
 (950290, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901008, 0, 0, 'Passive: Wrath: Starfire Surge', 0, 0, 0, 0, 0, 0, 0),
 (950291, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901010, 0, 0, 'Passive: Force of Nature: Star Owls', 0, 0, 0, 0, 0, 0, 0),
-(950292, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901042, 0, 0, 'Passive: Maul: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950292, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901042, 0, 0, 'Passive: Maul: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950293, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901043, 0, 0, 'Passive: Maul: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950294, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901057, 0, 0, 'Passive: Claw: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950294, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901057, 0, 0, 'Passive: Claw: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950295, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901058, 0, 0, 'Passive: Claw: +9 Targets', 0, 0, 0, 0, 0, 0, 0),
-(950296, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901059, 0, 0, 'Passive: Shred: +50% Damage', 0, 0, 0, 0, 0, 0, 0),
+(950296, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901059, 0, 0, 'Passive: Shred: +25% Damage', 0, 0, 0, 0, 0, 0, 0),
 (950297, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 901060, 0, 0, 'Passive: Shred: +9 Targets', 0, 0, 0, 0, 0, 0, 0);
 
 DELETE FROM `paragon_passive_spell_pool` WHERE `enchantmentId` BETWEEN 950007 AND 950297;
 INSERT INTO `paragon_passive_spell_pool` (`enchantmentId`, `spellId`, `name`, `category`, `minParagonLevel`, `minItemLevel`) VALUES
-(950007, 900100, 'Mortal Strike: +50% Damage', 0, 1, 0),
+(950007, 900100, 'Mortal Strike: +25% Damage', 0, 1, 0),
 (950008, 900101, 'Mortal Strike: -2 sec Cooldown', 0, 1, 0),
-(950009, 900102, 'Overpower: +50% Damage', 0, 1, 0),
+(950009, 900102, 'Overpower: +25% Damage', 0, 1, 0),
 (950010, 900103, 'Mortal Strike: +9 Targets', 0, 1, 0),
 (950011, 900104, 'Overpower: +9 Targets', 0, 1, 0),
 (950012, 900105, 'Critical Execution', 0, 1, 0),
 (950013, 900107, 'Timed Attacks', 0, 1, 0),
 (950014, 900108, 'Whirlwind: Unlimited Targets', 0, 1, 0),
-(950015, 900109, 'Bloodthirst: +50% Damage', 0, 1, 0),
+(950015, 900109, 'Bloodthirst: +25% Damage', 0, 1, 0),
 (950016, 900110, 'Bloodthirst: +9 Targets', 0, 1, 0),
-(950017, 900111, 'Whirlwind: +50% Damage', 0, 1, 0),
+(950017, 900111, 'Whirlwind: +25% Damage', 0, 1, 0),
 (950018, 900112, 'Cleave: Unlimited Targets', 0, 1, 0),
 (950019, 900114, 'Whirly Attacks', 0, 1, 0),
 (950020, 900116, 'Bloody Whirlwind', 0, 1, 0),
 (950021, 900117, 'Speedy Bloodthirst', 0, 1, 0),
 (950022, 900118, 'Whirlwind: Overpower', 0, 1, 0),
 (950023, 900119, 'Whirlwind: Bloodthirst', 0, 1, 0),
-(950024, 900168, 'Revenge: +50% Damage', 0, 1, 0),
+(950024, 900168, 'Revenge: +25% Damage', 0, 1, 0),
 (950025, 900169, 'Revenge: Sweeping', 0, 1, 0),
 (950026, 900170, 'Thunder Clap: Rend and Sunder', 0, 1, 0),
-(950027, 900171, 'Thunder Clap: +50% Damage', 0, 1, 0),
+(950027, 900171, 'Thunder Clap: +25% Damage', 0, 1, 0),
 (950028, 900172, 'Devastate Lightning', 0, 1, 0),
 (950029, 900173, 'Block: Enhanced Thunder Clap', 0, 1, 0),
 (950030, 900200, 'Holy Shock: Burst', 0, 1, 0),
 (950031, 900201, 'Holy Shock: Radiance', 0, 1, 0),
 (950032, 900202, 'Holy Shock: Both Ways', 0, 1, 0),
-(950033, 900203, 'Holy Shock: +50% Effect', 0, 1, 0),
+(950033, 900203, 'Holy Shock: +25% Effect', 0, 1, 0),
 (950034, 900204, 'Consecration: Healing', 0, 1, 0),
 (950035, 900205, 'Consecration: Follows You', 0, 1, 0),
-(950036, 900206, 'Consecration: +50% Damage', 0, 1, 0),
+(950036, 900206, 'Consecration: +25% Damage', 0, 1, 0),
 (950037, 900207, 'Consecration: +5 sec Duration', 0, 1, 0),
 (950038, 900234, 'Consecration: Follows You', 0, 1, 0),
 (950039, 900235, 'Avenger''s Shield: +9 Targets', 0, 1, 0),
-(950040, 900236, 'Avenger''s Shield: +50% Damage', 0, 1, 0),
+(950040, 900236, 'Avenger''s Shield: +25% Damage', 0, 1, 0),
 (950041, 900237, 'Holy Shield: +99 Charges', 0, 1, 0),
-(950042, 900238, 'Holy Shield: +50% Damage', 0, 1, 0),
+(950042, 900238, 'Holy Shield: +25% Damage', 0, 1, 0),
 (950043, 900239, 'Avenger''s Shield: Consecration', 0, 1, 0),
 (950044, 900240, 'Judgement: Avenger''s Shield', 0, 1, 0),
 (950045, 900241, 'Judgement: -2 sec Cooldown', 0, 1, 0),
 (950046, 900268, 'Consecration: Follows You', 0, 1, 0),
 (950047, 900269, 'Judgement: -2 sec Cooldown', 0, 1, 0),
 (950048, 900270, 'Divine Storm: +6 Targets', 0, 1, 0),
-(950049, 900271, 'Divine Storm: +50% Damage', 0, 1, 0),
-(950050, 900272, 'Crusader Strike: +50% Damage', 0, 1, 0),
+(950049, 900271, 'Divine Storm: +25% Damage', 0, 1, 0),
+(950050, 900272, 'Crusader Strike: +25% Damage', 0, 1, 0),
 (950051, 900273, 'Crusader Strike: +9 Targets', 0, 1, 0),
 (950052, 900274, 'Exorcism Power', 0, 1, 0),
 (950053, 900500, 'Recovered Arrows', 0, 1, 0),
@@ -359,16 +359,16 @@ INSERT INTO `paragon_passive_spell_pool` (`enchantmentId`, `spellId`, `name`, `c
 (950058, 900533, 'Auto Shot: Ricochet', 0, 1, 0),
 (950059, 900566, 'Explosive Traps', 0, 1, 0),
 (950060, 900600, 'Energy: +50% Regeneration', 0, 1, 0),
-(950061, 900601, 'Mutilate: +50% Damage', 0, 1, 0),
-(950062, 900602, 'Poisons: +50% Damage', 0, 1, 0),
+(950061, 900601, 'Mutilate: +25% Damage', 0, 1, 0),
+(950062, 900602, 'Poisons: +25% Damage', 0, 1, 0),
 (950063, 900603, 'Poison Nova', 0, 1, 0),
-(950064, 900633, 'Sinister Strike: +50% Damage', 0, 1, 0),
+(950064, 900633, 'Sinister Strike: +25% Damage', 0, 1, 0),
 (950065, 900634, 'Sinister Strike: +9 Targets', 0, 1, 0),
 (950066, 900635, 'Blade Flurry: 2 min Duration', 0, 1, 0),
 (950067, 900636, 'Blade Flurry: +9 Targets', 0, 1, 0),
 (950068, 900637, 'Energy: +50% Regeneration', 0, 1, 0),
 (950069, 900666, 'Energy: +50% Regeneration', 0, 1, 0),
-(950070, 900667, 'Hemorrhage: +50% Damage', 0, 1, 0),
+(950070, 900667, 'Hemorrhage: +25% Damage', 0, 1, 0),
 (950071, 900668, 'Hemorrhage: +9 Targets', 0, 1, 0),
 (950072, 900900, 'Power Word: Shield: Explosion', 0, 1, 0),
 (950073, 900901, 'Power Word: Shield: +50% Absorption', 0, 1, 0),
@@ -378,7 +378,7 @@ INSERT INTO `paragon_passive_spell_pool` (`enchantmentId`, `spellId`, `name`, `c
 (950077, 900967, 'Spreading Shadows', 0, 1, 0),
 (950078, 900300, 'Dancing Rune Weapon: Two Blades', 0, 1, 0),
 (950079, 900301, 'Dancing Rune Weapon: Double Cast', 0, 1, 0),
-(950080, 900302, 'Heart Strike: +50% Damage', 0, 1, 0),
+(950080, 900302, 'Heart Strike: +25% Damage', 0, 1, 0),
 (950081, 900303, 'Heart Strike: +9 Targets', 0, 1, 0),
 (950082, 900304, 'Death Coil Strikes', 0, 1, 0),
 (950083, 900333, 'Raise Dead: Frost Wyrm', 0, 1, 0),
@@ -400,7 +400,7 @@ INSERT INTO `paragon_passive_spell_pool` (`enchantmentId`, `spellId`, `name`, `c
 (950099, 900466, 'Totem Spirits', 0, 1, 0),
 (950100, 900467, 'Deep Reserves', 0, 1, 0),
 (950101, 900700, 'Deep Reserves', 0, 1, 0),
-(950102, 900701, 'Arcane Barrage: +50% Damage', 0, 1, 0),
+(950102, 900701, 'Arcane Barrage: +25% Damage', 0, 1, 0),
 (950103, 900702, 'Arcane Barrage: +9 Targets', 0, 1, 0),
 (950104, 900703, 'Arcane Blast: -50% Cast Time', 0, 1, 0),
 (950105, 900704, 'Arcane Blast: +9 Targets', 0, 1, 0),
@@ -409,19 +409,19 @@ INSERT INTO `paragon_passive_spell_pool` (`enchantmentId`, `spellId`, `name`, `c
 (950108, 900707, 'Evocation Power', 0, 1, 0),
 (950109, 900708, 'Emergency Mana Shield', 0, 1, 0),
 (950110, 900709, 'Blink: To Your Target', 0, 1, 0),
-(950111, 900733, 'Fireball: +50% Damage', 0, 1, 0),
+(950111, 900733, 'Fireball: +25% Damage', 0, 1, 0),
 (950112, 900734, 'Fireball: +9 Targets', 0, 1, 0),
 (950113, 900735, 'Pyroblast: +9 Targets', 0, 1, 0),
-(950114, 900736, 'Pyroblast: +50% Damage', 0, 1, 0),
+(950114, 900736, 'Pyroblast: +25% Damage', 0, 1, 0),
 (950115, 900737, 'Fire Blast: Swift and Sure', 0, 1, 0),
 (950116, 900738, 'Pyroblast: Hot Streak', 0, 1, 0),
-(950117, 900766, 'Frostbolt: +50% Damage', 0, 1, 0),
+(950117, 900766, 'Frostbolt: +25% Damage', 0, 1, 0),
 (950118, 900767, 'Frostbolt: +9 Targets', 0, 1, 0),
-(950119, 900768, 'Ice Lance: +50% Damage', 0, 1, 0),
+(950119, 900768, 'Ice Lance: +25% Damage', 0, 1, 0),
 (950120, 900769, 'Ice Lance: +9 Targets', 0, 1, 0),
 (950121, 900770, 'Water Elemental: Permanent', 0, 1, 0),
 (950122, 900800, 'Shadow Eruption', 0, 1, 0),
-(950123, 900801, 'Corruption: +50% Damage', 0, 1, 0),
+(950123, 900801, 'Corruption: +25% Damage', 0, 1, 0),
 (950124, 900802, 'Spreading Affliction', 0, 1, 0),
 (950125, 900833, 'Metamorphosis: Feast', 0, 1, 0),
 (950126, 900834, 'Metamorphosis: Fel Vigor', 0, 1, 0),
@@ -431,14 +431,14 @@ INSERT INTO `paragon_passive_spell_pool` (`enchantmentId`, `spellId`, `name`, `c
 (950130, 900838, 'Felguard: Unlimited Cleave', 0, 1, 0),
 (950131, 900839, 'Felguard: +50% Damage', 0, 1, 0),
 (950132, 900866, 'Shadow Bolt: +9 Targets', 0, 1, 0),
-(950133, 900867, 'Shadow Bolt: +50% Damage', 0, 1, 0),
-(950134, 900868, 'Chaos Bolt: +50% Damage', 0, 1, 0),
+(950133, 900867, 'Shadow Bolt: +25% Damage', 0, 1, 0),
+(950134, 900868, 'Chaos Bolt: +25% Damage', 0, 1, 0),
 (950135, 900869, 'Chaos Bolt: -2 sec Cooldown', 0, 1, 0),
 (950136, 900870, 'Chaos Bolt: +9 Targets', 0, 1, 0),
 (950137, 901000, 'Moonfire: +9 Targets', 0, 1, 0),
-(950138, 901001, 'Moonfire: +50% Damage', 0, 1, 0),
+(950138, 901001, 'Moonfire: +25% Damage', 0, 1, 0),
 (950139, 901002, 'Starfall: +50% Area', 0, 1, 0),
-(950140, 901003, 'Starfall: +50% Damage', 0, 1, 0),
+(950140, 901003, 'Starfall: +25% Damage', 0, 1, 0),
 (950141, 901004, 'Starfall: Starlight Reset', 0, 1, 0),
 (950142, 901005, 'Starfall: 10 Stacks', 0, 1, 0),
 (950143, 901033, 'Swipe (Bear): Bleed', 0, 1, 0),
@@ -448,7 +448,7 @@ INSERT INTO `paragon_passive_spell_pool` (`enchantmentId`, `spellId`, `name`, `c
 (950147, 901067, 'Summons: Healing Power', 0, 1, 0),
 (950148, 901068, 'Summons: Parting Bloom', 0, 1, 0),
 (950149, 901069, 'Thorns: Rejuvenation', 0, 1, 0),
-(950150, 901070, 'Heal over Time: +50%', 0, 1, 0),
+(950150, 901070, 'Heal over Time: +25%', 0, 1, 0),
 (950151, 901071, 'Heal over Time: Double Speed', 0, 1, 0),
 (950152, 901072, 'Deep Reserves', 0, 1, 0),
 (950153, 901101, 'Killing Blow: Recovery', 0, 1, 0),
@@ -458,19 +458,19 @@ INSERT INTO `paragon_passive_spell_pool` (`enchantmentId`, `spellId`, `name`, `c
 (950157, 900133, 'Whirlwind: Any Stance', 0, 1, 0),
 (950158, 901111, 'Empowered', 0, 1, 0),
 (950159, 900306, 'Bloodworm Burst', 0, 1, 0),
-(950160, 900334, 'Obliterate: +50% Damage', 0, 1, 0),
+(950160, 900334, 'Obliterate: +25% Damage', 0, 1, 0),
 (950161, 900335, 'Obliterate: +9 Targets', 0, 1, 0),
-(950162, 900336, 'Howling Blast: +50% Damage', 0, 1, 0),
+(950162, 900336, 'Howling Blast: +25% Damage', 0, 1, 0),
 (950163, 900337, 'Howling Blast: Diseases', 0, 1, 0),
 (950164, 900338, 'Lichborne: Leech', 0, 1, 0),
 (950165, 900340, 'Icy Talons: Frozen Strikes', 0, 1, 0),
 (950166, 900369, 'Ghoul Cleave', 0, 1, 0),
 (950167, 900371, 'Risen Army', 0, 1, 0),
 (950168, 900373, 'Death and Decay: Around You', 0, 1, 0),
-(950169, 900410, 'Lightning Bolt: +50% Damage', 0, 1, 0),
+(950169, 900410, 'Lightning Bolt: +25% Damage', 0, 1, 0),
 (950170, 900411, 'Lightning Bolt: +9 Targets', 0, 1, 0),
-(950171, 900412, 'Chain Lightning: +50% Damage', 0, 1, 0),
-(950172, 900413, 'Lava Burst: +50% Damage', 0, 1, 0),
+(950171, 900412, 'Chain Lightning: +25% Damage', 0, 1, 0),
+(950172, 900413, 'Lava Burst: +25% Damage', 0, 1, 0),
 (950173, 900414, 'Lava Burst: +9 Targets', 0, 1, 0),
 (950174, 900415, 'Elemental Resonance', 0, 1, 0),
 (950175, 900418, 'Lightning Shield: Chain Lightning', 0, 1, 0),
@@ -482,29 +482,29 @@ INSERT INTO `paragon_passive_spell_pool` (`enchantmentId`, `spellId`, `name`, `c
 (950181, 900525, 'Second Pet', 0, 1, 0),
 (950182, 900537, 'Multi-Shot: Serpent Sting', 0, 1, 0),
 (950183, 900538, 'Chimera Shot: +9 Targets', 0, 1, 0),
-(950184, 900539, 'Chimera Shot: +50% Damage', 0, 1, 0),
+(950184, 900539, 'Chimera Shot: +25% Damage', 0, 1, 0),
 (950185, 900540, 'Running Aim', 0, 1, 0),
 (950186, 900568, 'Blade and Shot', 0, 1, 0),
 (950187, 900571, 'Raptor Strike: +9 Targets', 0, 1, 0),
-(950188, 900572, 'Raptor Strike: +50% Damage', 0, 1, 0),
+(950188, 900572, 'Raptor Strike: +25% Damage', 0, 1, 0),
 (950189, 900605, 'Mutilate: +9 Targets', 0, 1, 0),
 (950190, 900639, 'Adrenaline Rush: Unleashed', 0, 1, 0),
 (950191, 900642, 'Killing Spree: Fan of Knives', 0, 1, 0),
 (950192, 900670, 'Ambush: +9 Targets', 0, 1, 0),
-(950193, 900671, 'Ambush: +50% Damage', 0, 1, 0),
+(950193, 900671, 'Ambush: +25% Damage', 0, 1, 0),
 (950194, 900672, 'Shadow Dance: Flow', 0, 1, 0),
 (950195, 900674, 'Frontal Assault', 0, 1, 0),
 (950196, 900904, 'Atonement', 0, 1, 0),
 (950197, 900905, 'Smite: +9 Targets', 0, 1, 0),
-(950198, 900906, 'Smite: +50% Damage', 0, 1, 0),
+(950198, 900906, 'Smite: +25% Damage', 0, 1, 0),
 (950199, 900935, 'Holy Fire: +9 Targets', 0, 1, 0),
-(950200, 900936, 'Holy Fire: +50% Damage', 0, 1, 0),
+(950200, 900936, 'Holy Fire: +25% Damage', 0, 1, 0),
 (950201, 900937, 'Lightwell: Auto Renew', 0, 1, 0),
 (950202, 900938, 'Spirit of Redemption: Guardian', 0, 1, 0),
 (950203, 900941, 'Holy Nova: +50% Radius', 0, 1, 0),
 (950204, 900942, 'Holy Nova: Kindled Fire', 0, 1, 0),
-(950205, 900969, 'Shadow Word: Pain: +50% Damage', 0, 1, 0),
-(950206, 900970, 'Mind Blast: +50% Damage', 0, 1, 0),
+(950205, 900969, 'Shadow Word: Pain: +25% Damage', 0, 1, 0),
+(950206, 900970, 'Mind Blast: +25% Damage', 0, 1, 0),
 (950207, 900971, 'Mind Blast: +9 Targets', 0, 1, 0),
 (950208, 900972, 'Shadowform: Soul Feast', 0, 1, 0),
 (950209, 900975, 'Shadowform: Lesser Tentacles', 0, 1, 0),
@@ -517,50 +517,50 @@ INSERT INTO `paragon_passive_spell_pool` (`enchantmentId`, `spellId`, `name`, `c
 (950216, 900873, 'Hellfire: Free Movement', 0, 1, 0),
 (950217, 900875, 'Rain of Fire: Around You', 0, 1, 0),
 (950218, 901006, 'Lunar Frenzy', 0, 1, 0),
-(950219, 901036, 'Swipe (Bear): +50% Damage', 0, 1, 0),
+(950219, 901036, 'Swipe (Bear): +25% Damage', 0, 1, 0),
 (950220, 901037, 'Thorns: Open Wounds', 0, 1, 0),
 (950221, 901039, 'Ursine Bulwark', 0, 1, 0),
-(950222, 901052, 'Swipe (Cat): +50% Damage', 0, 1, 0),
+(950222, 901052, 'Swipe (Cat): +25% Damage', 0, 1, 0),
 (950223, 901053, 'Frontal Assault', 0, 1, 0),
 (950224, 901054, 'Berserk: Unleashed', 0, 1, 0),
 (950225, 900213, 'Enlightened Heals', 0, 1, 0),
 (950226, 900214, 'Holy Shock: Light Erupts', 0, 1, 0),
 (950227, 900242, 'Wave of Light', 0, 1, 0),
-(950228, 900573, 'Traps: +50% Damage', 0, 1, 0),
+(950228, 900573, 'Traps: +25% Damage', 0, 1, 0),
 (950229, 900574, 'Random Traps', 0, 1, 0),
 (950230, 900575, 'Trap Echo', 0, 1, 0),
 (950231, 900606, 'Hunger for Blood: Contagion', 0, 1, 0),
 (950232, 900643, 'Fan of Knives: Serrated Blades', 0, 1, 0),
-(950233, 900907, 'Penance: +50% Healing', 0, 1, 0),
+(950233, 900907, 'Penance: +25% Healing', 0, 1, 0),
 (950234, 900908, 'Mana Burn: Burnt Reserve', 0, 1, 0),
 (950235, 900910, 'Inner Fire: Fifty Stacks', 0, 1, 0),
 (950236, 900912, 'Penance: Four More', 0, 1, 0),
-(950237, 900944, 'Holy Nova: +50% Damage and Healing', 0, 1, 0),
-(950238, 900945, 'Prayer of Mending: +50% Healing', 0, 1, 0),
+(950237, 900944, 'Holy Nova: +25% Damage and Healing', 0, 1, 0),
+(950238, 900945, 'Prayer of Mending: +25% Healing', 0, 1, 0),
 (950239, 900946, 'Prayer of Mending: Second Jump', 0, 1, 0),
 (950240, 900947, 'Divine Hymn: Waves of Light', 0, 1, 0),
 (950241, 900949, 'Spirit of Redemption: Spirit Casting', 0, 1, 0),
-(950242, 900977, 'Mind Sear: +50% Damage', 0, 1, 0),
+(950242, 900977, 'Mind Sear: +25% Damage', 0, 1, 0),
 (950243, 900978, 'Mind Flay: Quickened Flay', 0, 1, 0),
 (950244, 900980, 'Mind Sear: Three More', 0, 1, 0),
 (950245, 900981, 'Shadowfiend: Dark Pull', 0, 1, 0),
-(950246, 900309, 'Death Strike: +50% Damage', 0, 1, 0),
+(950246, 900309, 'Death Strike: +25% Damage', 0, 1, 0),
 (950247, 900310, 'Death Strike: +9 Targets', 0, 1, 0),
 (950248, 900311, 'Plague Retaliation', 0, 1, 0),
 (950249, 900312, 'Rune Tap: Shadow Power', 0, 1, 0),
-(950250, 900343, 'Frost Strike: +50% Damage', 0, 1, 0),
+(950250, 900343, 'Frost Strike: +25% Damage', 0, 1, 0),
 (950251, 900344, 'Frost Strike: +9 Targets', 0, 1, 0),
 (950252, 900345, 'Frost Wyrm: Frozen Breath', 0, 1, 0),
-(950253, 900375, 'Scourge Strike: +50% Damage', 0, 1, 0),
+(950253, 900375, 'Scourge Strike: +25% Damage', 0, 1, 0),
 (950254, 900376, 'Scourge Strike: +9 Targets', 0, 1, 0),
-(950255, 900377, 'Death Coil: +50% Damage', 0, 1, 0),
+(950255, 900377, 'Death Coil: +25% Damage', 0, 1, 0),
 (950256, 900378, 'Death Coil: +9 Targets', 0, 1, 0),
 (950257, 900379, 'Summon Gargoyle: Army', 0, 1, 0),
 (950258, 900380, 'Corpse Explosion: Corpse Blast', 0, 1, 0),
 (950259, 900381, 'Corpse Explosion: Corpse Worms', 0, 1, 0),
-(950260, 900441, 'Stormstrike: +50% Damage', 0, 1, 0),
+(950260, 900441, 'Stormstrike: +25% Damage', 0, 1, 0),
 (950261, 900442, 'Stormstrike: +9 Targets', 0, 1, 0),
-(950262, 900443, 'Lava Lash: +50% Damage', 0, 1, 0),
+(950262, 900443, 'Lava Lash: +25% Damage', 0, 1, 0),
 (950263, 900444, 'Lava Lash: +9 Targets', 0, 1, 0),
 (950264, 900445, 'Ghost Wolf: Storm Rush', 0, 1, 0),
 (950265, 900468, 'Healing Lightning', 0, 1, 0),
@@ -575,35 +575,35 @@ INSERT INTO `paragon_passive_spell_pool` (`enchantmentId`, `spellId`, `name`, `c
 (950274, 900745, 'Molten Armor: Flamestrike', 0, 1, 0),
 (950275, 900775, 'Ice Block: Ice Lance Barrage', 0, 1, 0),
 (950276, 900776, 'Ice Block: Detonation', 0, 1, 0),
-(950277, 900807, 'Curse of Agony: +50% Damage', 0, 1, 0),
-(950278, 900808, 'Drain Life: +50% Damage', 0, 1, 0),
+(950277, 900807, 'Curse of Agony: +25% Damage', 0, 1, 0),
+(950278, 900808, 'Drain Life: +25% Damage', 0, 1, 0),
 (950279, 900809, 'Life Tap: Dark Tithe', 0, 1, 0),
 (950280, 900811, 'Drain Life: +9 Targets', 0, 1, 0),
 (950281, 900853, 'Shadow Cleave: Unlimited Targets', 0, 1, 0),
-(950282, 900854, 'Shadow Cleave: +50% Damage', 0, 1, 0),
+(950282, 900854, 'Shadow Cleave: +25% Damage', 0, 1, 0),
 (950283, 900855, 'Felhunter: Spell Shackles', 0, 1, 0),
 (950284, 900857, 'Demon Charge: Shockwave', 0, 1, 0),
-(950285, 900878, 'Soul Fire: +50% Damage', 0, 1, 0),
+(950285, 900878, 'Soul Fire: +25% Damage', 0, 1, 0),
 (950286, 900879, 'Soul Fire: +9 Targets', 0, 1, 0),
 (950287, 900880, 'Immolate: +9 Targets', 0, 1, 0),
 (950288, 900881, 'Incinerate: Stoked Soul Fire', 0, 1, 0),
 (950289, 900883, 'Shadow Bolt: Shadow Immolate', 0, 1, 0),
 (950290, 901008, 'Wrath: Starfire Surge', 0, 1, 0),
 (950291, 901010, 'Force of Nature: Star Owls', 0, 1, 0),
-(950292, 901042, 'Maul: +50% Damage', 0, 1, 0),
+(950292, 901042, 'Maul: +25% Damage', 0, 1, 0),
 (950293, 901043, 'Maul: +9 Targets', 0, 1, 0),
-(950294, 901057, 'Claw: +50% Damage', 0, 1, 0),
+(950294, 901057, 'Claw: +25% Damage', 0, 1, 0),
 (950295, 901058, 'Claw: +9 Targets', 0, 1, 0),
-(950296, 901059, 'Shred: +50% Damage', 0, 1, 0),
+(950296, 901059, 'Shred: +25% Damage', 0, 1, 0),
 (950297, 901060, 'Shred: +9 Targets', 0, 1, 0);
 
 DELETE FROM `paragon_spec_spell_assign` WHERE `enchantmentId` BETWEEN 950007 AND 950297;
 INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VALUES
--- 900100 Mortal Strike: +50% Damage (Warrior Arms -> Arms)
+-- 900100 Mortal Strike: +25% Damage (Warrior Arms -> Arms)
 (1, 950007, 10),
 -- 900101 Mortal Strike: -2 sec Cooldown (Warrior Arms -> Arms)
 (1, 950008, 10),
--- 900102 Overpower: +50% Damage (Warrior Arms -> Arms)
+-- 900102 Overpower: +25% Damage (Warrior Arms -> Arms)
 (1, 950009, 10),
 -- 900103 Mortal Strike: +9 Targets (Warrior Arms -> Arms)
 (1, 950010, 10),
@@ -615,11 +615,11 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (1, 950013, 10),
 -- 900108 Whirlwind: Unlimited Targets (Warrior Fury -> Arms, Fury)
 (1, 950014, 10), (2, 950014, 10),
--- 900109 Bloodthirst: +50% Damage (Warrior Fury -> Fury)
+-- 900109 Bloodthirst: +25% Damage (Warrior Fury -> Fury)
 (2, 950015, 10),
 -- 900110 Bloodthirst: +9 Targets (Warrior Fury -> Fury)
 (2, 950016, 10),
--- 900111 Whirlwind: +50% Damage (Warrior Fury -> Fury)
+-- 900111 Whirlwind: +25% Damage (Warrior Fury -> Fury)
 (2, 950017, 10),
 -- 900112 Cleave: Unlimited Targets (Warrior Fury -> Fury)
 (2, 950018, 10),
@@ -633,13 +633,13 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (1, 950022, 10),
 -- 900119 Whirlwind: Bloodthirst (Warrior Fury -> Fury)
 (2, 950023, 10),
--- 900168 Revenge: +50% Damage (Warrior Protection -> WarProt)
+-- 900168 Revenge: +25% Damage (Warrior Protection -> WarProt)
 (3, 950024, 10),
 -- 900169 Revenge: Sweeping (Warrior Protection -> WarProt)
 (3, 950025, 10),
 -- 900170 Thunder Clap: Rend and Sunder (Warrior Protection -> Arms, WarProt)
 (1, 950026, 10), (3, 950026, 10),
--- 900171 Thunder Clap: +50% Damage (Warrior Protection -> WarProt)
+-- 900171 Thunder Clap: +25% Damage (Warrior Protection -> WarProt)
 (3, 950027, 10),
 -- 900172 Devastate Lightning (Warrior Protection -> WarProt)
 (3, 950028, 10),
@@ -651,13 +651,13 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (4, 950031, 10),
 -- 900202 Holy Shock: Both Ways (Paladin Holy -> HolyPala)
 (4, 950032, 10),
--- 900203 Holy Shock: +50% Effect (Paladin Holy -> HolyPala)
+-- 900203 Holy Shock: +25% Effect (Paladin Holy -> HolyPala)
 (4, 950033, 10),
 -- 900204 Consecration: Healing (Paladin Holy -> HolyPala)
 (4, 950034, 10),
 -- 900205 Consecration: Follows You (Paladin Holy -> HolyPala)
 (4, 950035, 10),
--- 900206 Consecration: +50% Damage (Paladin Holy -> HolyPala)
+-- 900206 Consecration: +25% Damage (Paladin Holy -> HolyPala)
 (4, 950036, 10),
 -- 900207 Consecration: +5 sec Duration (Paladin Holy -> HolyPala)
 (4, 950037, 10),
@@ -665,11 +665,11 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (5, 950038, 10),
 -- 900235 Avenger's Shield: +9 Targets (Paladin Protection -> ProtPala)
 (5, 950039, 10),
--- 900236 Avenger's Shield: +50% Damage (Paladin Protection -> ProtPala)
+-- 900236 Avenger's Shield: +25% Damage (Paladin Protection -> ProtPala)
 (5, 950040, 10),
 -- 900237 Holy Shield: +99 Charges (Paladin Protection -> ProtPala)
 (5, 950041, 10),
--- 900238 Holy Shield: +50% Damage (Paladin Protection -> ProtPala)
+-- 900238 Holy Shield: +25% Damage (Paladin Protection -> ProtPala)
 (5, 950042, 10),
 -- 900239 Avenger's Shield: Consecration (Paladin Protection -> ProtPala)
 (5, 950043, 10),
@@ -683,9 +683,9 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (6, 950047, 10),
 -- 900270 Divine Storm: +6 Targets (Paladin Retribution -> Ret)
 (6, 950048, 10),
--- 900271 Divine Storm: +50% Damage (Paladin Retribution -> Ret)
+-- 900271 Divine Storm: +25% Damage (Paladin Retribution -> Ret)
 (6, 950049, 10),
--- 900272 Crusader Strike: +50% Damage (Paladin Retribution -> Ret)
+-- 900272 Crusader Strike: +25% Damage (Paladin Retribution -> Ret)
 (6, 950050, 10),
 -- 900273 Crusader Strike: +9 Targets (Paladin Retribution -> Ret)
 (6, 950051, 10),
@@ -707,13 +707,13 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (15, 950059, 10),
 -- 900600 Energy: +50% Regeneration (Rogue Assassination -> Assa)
 (20, 950060, 10),
--- 900601 Mutilate: +50% Damage (Rogue Assassination -> Assa)
+-- 900601 Mutilate: +25% Damage (Rogue Assassination -> Assa)
 (20, 950061, 10),
--- 900602 Poisons: +50% Damage (Rogue Assassination -> Assa)
+-- 900602 Poisons: +25% Damage (Rogue Assassination -> Assa)
 (20, 950062, 10),
 -- 900603 Poison Nova (Rogue Assassination -> Assa)
 (20, 950063, 10),
--- 900633 Sinister Strike: +50% Damage (Rogue Combat -> Combat)
+-- 900633 Sinister Strike: +25% Damage (Rogue Combat -> Combat)
 (21, 950064, 10),
 -- 900634 Sinister Strike: +9 Targets (Rogue Combat -> Combat)
 (21, 950065, 10),
@@ -725,7 +725,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (21, 950068, 10),
 -- 900666 Energy: +50% Regeneration (Rogue Subtlety -> Sub)
 (22, 950069, 10),
--- 900667 Hemorrhage: +50% Damage (Rogue Subtlety -> Sub)
+-- 900667 Hemorrhage: +25% Damage (Rogue Subtlety -> Sub)
 (22, 950070, 10),
 -- 900668 Hemorrhage: +9 Targets (Rogue Subtlety -> Sub)
 (22, 950071, 10),
@@ -745,7 +745,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (7, 950078, 10),
 -- 900301 Dancing Rune Weapon: Double Cast (Death Knight Blood -> Blood)
 (7, 950079, 10),
--- 900302 Heart Strike: +50% Damage (Death Knight Blood -> Blood)
+-- 900302 Heart Strike: +25% Damage (Death Knight Blood -> Blood)
 (7, 950080, 10),
 -- 900303 Heart Strike: +9 Targets (Death Knight Blood -> Blood)
 (7, 950081, 10),
@@ -789,7 +789,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (12, 950100, 10),
 -- 900700 Deep Reserves (Mage Arcane -> Arcane)
 (23, 950101, 10),
--- 900701 Arcane Barrage: +50% Damage (Mage Arcane -> Arcane)
+-- 900701 Arcane Barrage: +25% Damage (Mage Arcane -> Arcane)
 (23, 950102, 10),
 -- 900702 Arcane Barrage: +9 Targets (Mage Arcane -> Arcane)
 (23, 950103, 10),
@@ -807,23 +807,23 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (23, 950109, 10),
 -- 900709 Blink: To Your Target (Mage Arcane -> Arcane)
 (23, 950110, 10),
--- 900733 Fireball: +50% Damage (Mage Fire -> Fire)
+-- 900733 Fireball: +25% Damage (Mage Fire -> Fire)
 (24, 950111, 10),
 -- 900734 Fireball: +9 Targets (Mage Fire -> Fire)
 (24, 950112, 10),
 -- 900735 Pyroblast: +9 Targets (Mage Fire -> Fire)
 (24, 950113, 10),
--- 900736 Pyroblast: +50% Damage (Mage Fire -> Fire)
+-- 900736 Pyroblast: +25% Damage (Mage Fire -> Fire)
 (24, 950114, 10),
 -- 900737 Fire Blast: Swift and Sure (Mage Fire -> Fire)
 (24, 950115, 10),
 -- 900738 Pyroblast: Hot Streak (Mage Fire -> Fire)
 (24, 950116, 10),
--- 900766 Frostbolt: +50% Damage (Mage Frost -> MageFrost)
+-- 900766 Frostbolt: +25% Damage (Mage Frost -> MageFrost)
 (25, 950117, 10),
 -- 900767 Frostbolt: +9 Targets (Mage Frost -> MageFrost)
 (25, 950118, 10),
--- 900768 Ice Lance: +50% Damage (Mage Frost -> MageFrost)
+-- 900768 Ice Lance: +25% Damage (Mage Frost -> MageFrost)
 (25, 950119, 10),
 -- 900769 Ice Lance: +9 Targets (Mage Frost -> MageFrost)
 (25, 950120, 10),
@@ -831,7 +831,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (25, 950121, 10),
 -- 900800 Shadow Eruption (Warlock Affliction -> Affli)
 (26, 950122, 10),
--- 900801 Corruption: +50% Damage (Warlock Affliction -> Affli)
+-- 900801 Corruption: +25% Damage (Warlock Affliction -> Affli)
 (26, 950123, 10),
 -- 900802 Spreading Affliction (Warlock Affliction -> Affli)
 (26, 950124, 10),
@@ -851,9 +851,9 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (27, 950131, 10),
 -- 900866 Shadow Bolt: +9 Targets (Warlock Destruction -> Destro)
 (28, 950132, 10),
--- 900867 Shadow Bolt: +50% Damage (Warlock Destruction -> Destro)
+-- 900867 Shadow Bolt: +25% Damage (Warlock Destruction -> Destro)
 (28, 950133, 10),
--- 900868 Chaos Bolt: +50% Damage (Warlock Destruction -> Destro)
+-- 900868 Chaos Bolt: +25% Damage (Warlock Destruction -> Destro)
 (28, 950134, 10),
 -- 900869 Chaos Bolt: -2 sec Cooldown (Warlock Destruction -> Destro)
 (28, 950135, 10),
@@ -861,11 +861,11 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (28, 950136, 10),
 -- 901000 Moonfire: +9 Targets (Druid Balance -> Balance)
 (16, 950137, 10),
--- 901001 Moonfire: +50% Damage (Druid Balance -> Balance)
+-- 901001 Moonfire: +25% Damage (Druid Balance -> Balance)
 (16, 950138, 10),
 -- 901002 Starfall: +50% Area (Druid Balance -> Balance)
 (16, 950139, 10),
--- 901003 Starfall: +50% Damage (Druid Balance -> Balance)
+-- 901003 Starfall: +25% Damage (Druid Balance -> Balance)
 (16, 950140, 10),
 -- 901004 Starfall: Starlight Reset (Druid Balance -> Balance)
 (16, 950141, 10),
@@ -885,7 +885,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (17, 950148, 10),
 -- 901069 Thorns: Rejuvenation (Druid Restoration -> RestoDru)
 (17, 950149, 10),
--- 901070 Heal over Time: +50% (Druid Restoration -> RestoDru)
+-- 901070 Heal over Time: +25% (Druid Restoration -> RestoDru)
 (17, 950150, 10),
 -- 901071 Heal over Time: Double Speed (Druid Restoration -> RestoDru)
 (17, 950151, 10),
@@ -905,11 +905,11 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (1, 950158, 10), (2, 950158, 10), (3, 950158, 10), (4, 950158, 10), (5, 950158, 10), (6, 950158, 10), (7, 950158, 10), (8, 950158, 10), (9, 950158, 10), (10, 950158, 10), (11, 950158, 10), (12, 950158, 10), (13, 950158, 10), (14, 950158, 10), (15, 950158, 10), (16, 950158, 10), (17, 950158, 10), (18, 950158, 10), (19, 950158, 10), (20, 950158, 10), (21, 950158, 10), (22, 950158, 10), (23, 950158, 10), (24, 950158, 10), (25, 950158, 10), (26, 950158, 10), (27, 950158, 10), (28, 950158, 10), (29, 950158, 10), (30, 950158, 10), (31, 950158, 10),
 -- 900306 Bloodworm Burst (Death Knight Blood -> Blood)
 (7, 950159, 10),
--- 900334 Obliterate: +50% Damage (Death Knight Frost -> DKFrost)
+-- 900334 Obliterate: +25% Damage (Death Knight Frost -> DKFrost)
 (8, 950160, 10),
 -- 900335 Obliterate: +9 Targets (Death Knight Frost -> DKFrost)
 (8, 950161, 10),
--- 900336 Howling Blast: +50% Damage (Death Knight Frost -> DKFrost)
+-- 900336 Howling Blast: +25% Damage (Death Knight Frost -> DKFrost)
 (8, 950162, 10),
 -- 900337 Howling Blast: Diseases (Death Knight Frost -> DKFrost)
 (8, 950163, 10),
@@ -923,13 +923,13 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (9, 950167, 10),
 -- 900373 Death and Decay: Around You (Death Knight Unholy -> Unholy)
 (9, 950168, 10),
--- 900410 Lightning Bolt: +50% Damage (Shaman Elemental -> Ele)
+-- 900410 Lightning Bolt: +25% Damage (Shaman Elemental -> Ele)
 (10, 950169, 10),
 -- 900411 Lightning Bolt: +9 Targets (Shaman Elemental -> Ele)
 (10, 950170, 10),
--- 900412 Chain Lightning: +50% Damage (Shaman Elemental -> Ele)
+-- 900412 Chain Lightning: +25% Damage (Shaman Elemental -> Ele)
 (10, 950171, 10),
--- 900413 Lava Burst: +50% Damage (Shaman Elemental -> Ele)
+-- 900413 Lava Burst: +25% Damage (Shaman Elemental -> Ele)
 (10, 950172, 10),
 -- 900414 Lava Burst: +9 Targets (Shaman Elemental -> Ele)
 (10, 950173, 10),
@@ -953,7 +953,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (14, 950182, 10),
 -- 900538 Chimera Shot: +9 Targets (Hunter Marksmanship -> MM)
 (14, 950183, 10),
--- 900539 Chimera Shot: +50% Damage (Hunter Marksmanship -> MM)
+-- 900539 Chimera Shot: +25% Damage (Hunter Marksmanship -> MM)
 (14, 950184, 10),
 -- 900540 Running Aim (Hunter Marksmanship -> MM)
 (14, 950185, 10),
@@ -961,7 +961,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (15, 950186, 10),
 -- 900571 Raptor Strike: +9 Targets (Hunter Survival -> Surv)
 (15, 950187, 10),
--- 900572 Raptor Strike: +50% Damage (Hunter Survival -> Surv)
+-- 900572 Raptor Strike: +25% Damage (Hunter Survival -> Surv)
 (15, 950188, 10),
 -- 900605 Mutilate: +9 Targets (Rogue Assassination -> Assa)
 (20, 950189, 10),
@@ -971,7 +971,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (21, 950191, 10),
 -- 900670 Ambush: +9 Targets (Rogue Subtlety -> Sub)
 (22, 950192, 10),
--- 900671 Ambush: +50% Damage (Rogue Subtlety -> Sub)
+-- 900671 Ambush: +25% Damage (Rogue Subtlety -> Sub)
 (22, 950193, 10),
 -- 900672 Shadow Dance: Flow (Rogue Subtlety -> Sub)
 (22, 950194, 10),
@@ -981,11 +981,11 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (29, 950196, 10),
 -- 900905 Smite: +9 Targets (Priest Discipline -> Disc)
 (29, 950197, 10),
--- 900906 Smite: +50% Damage (Priest Discipline -> Disc)
+-- 900906 Smite: +25% Damage (Priest Discipline -> Disc)
 (29, 950198, 10),
 -- 900935 Holy Fire: +9 Targets (Priest Holy -> HolyPri)
 (30, 950199, 10),
--- 900936 Holy Fire: +50% Damage (Priest Holy -> HolyPri)
+-- 900936 Holy Fire: +25% Damage (Priest Holy -> HolyPri)
 (30, 950200, 10),
 -- 900937 Lightwell: Auto Renew (Priest Holy -> HolyPri)
 (30, 950201, 10),
@@ -995,9 +995,9 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (30, 950203, 10),
 -- 900942 Holy Nova: Kindled Fire (Priest Holy -> HolyPri)
 (30, 950204, 10),
--- 900969 Shadow Word: Pain: +50% Damage (Priest Shadow -> Shadow)
+-- 900969 Shadow Word: Pain: +25% Damage (Priest Shadow -> Shadow)
 (31, 950205, 10),
--- 900970 Mind Blast: +50% Damage (Priest Shadow -> Shadow)
+-- 900970 Mind Blast: +25% Damage (Priest Shadow -> Shadow)
 (31, 950206, 10),
 -- 900971 Mind Blast: +9 Targets (Priest Shadow -> Shadow)
 (31, 950207, 10),
@@ -1023,13 +1023,13 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (28, 950217, 10),
 -- 901006 Lunar Frenzy (Druid Balance -> Balance)
 (16, 950218, 10),
--- 901036 Swipe (Bear): +50% Damage (Druid Feral -> FeralTank)
+-- 901036 Swipe (Bear): +25% Damage (Druid Feral -> FeralTank)
 (18, 950219, 10),
 -- 901037 Thorns: Open Wounds (Druid Feral -> FeralTank)
 (18, 950220, 10),
 -- 901039 Ursine Bulwark (Druid Feral -> FeralTank)
 (18, 950221, 10),
--- 901052 Swipe (Cat): +50% Damage (Druid Feral -> FeralDPS)
+-- 901052 Swipe (Cat): +25% Damage (Druid Feral -> FeralDPS)
 (19, 950222, 10),
 -- 901053 Frontal Assault (Druid Feral -> FeralDPS)
 (19, 950223, 10),
@@ -1041,7 +1041,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (4, 950226, 10),
 -- 900242 Wave of Light (Paladin Protection -> ProtPala)
 (5, 950227, 10),
--- 900573 Traps: +50% Damage (Hunter Survival -> Surv)
+-- 900573 Traps: +25% Damage (Hunter Survival -> Surv)
 (15, 950228, 10),
 -- 900574 Random Traps (Hunter Survival -> Surv)
 (15, 950229, 10),
@@ -1051,7 +1051,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (20, 950231, 10),
 -- 900643 Fan of Knives: Serrated Blades (Rogue Combat -> Combat)
 (21, 950232, 10),
--- 900907 Penance: +50% Healing (Priest Discipline -> Disc)
+-- 900907 Penance: +25% Healing (Priest Discipline -> Disc)
 (29, 950233, 10),
 -- 900908 Mana Burn: Burnt Reserve (Priest Discipline -> Disc)
 (29, 950234, 10),
@@ -1059,9 +1059,9 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (29, 950235, 10),
 -- 900912 Penance: Four More (Priest Discipline -> Disc)
 (29, 950236, 10),
--- 900944 Holy Nova: +50% Damage and Healing (Priest Holy -> HolyPri)
+-- 900944 Holy Nova: +25% Damage and Healing (Priest Holy -> HolyPri)
 (30, 950237, 10),
--- 900945 Prayer of Mending: +50% Healing (Priest Holy -> HolyPri)
+-- 900945 Prayer of Mending: +25% Healing (Priest Holy -> HolyPri)
 (30, 950238, 10),
 -- 900946 Prayer of Mending: Second Jump (Priest Holy -> HolyPri)
 (30, 950239, 10),
@@ -1069,7 +1069,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (30, 950240, 10),
 -- 900949 Spirit of Redemption: Spirit Casting (Priest Holy -> HolyPri)
 (30, 950241, 10),
--- 900977 Mind Sear: +50% Damage (Priest Shadow -> Shadow)
+-- 900977 Mind Sear: +25% Damage (Priest Shadow -> Shadow)
 (31, 950242, 10),
 -- 900978 Mind Flay: Quickened Flay (Priest Shadow -> Shadow)
 (31, 950243, 10),
@@ -1077,7 +1077,7 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (31, 950244, 10),
 -- 900981 Shadowfiend: Dark Pull (Priest Shadow -> Shadow)
 (31, 950245, 10),
--- 900309 Death Strike: +50% Damage (Death Knight Blood -> Blood)
+-- 900309 Death Strike: +25% Damage (Death Knight Blood -> Blood)
 (7, 950246, 10),
 -- 900310 Death Strike: +9 Targets (Death Knight Blood -> Blood)
 (7, 950247, 10),
@@ -1085,17 +1085,17 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (7, 950248, 10),
 -- 900312 Rune Tap: Shadow Power (Death Knight Blood -> Blood)
 (7, 950249, 10),
--- 900343 Frost Strike: +50% Damage (Death Knight Frost -> DKFrost)
+-- 900343 Frost Strike: +25% Damage (Death Knight Frost -> DKFrost)
 (8, 950250, 10),
 -- 900344 Frost Strike: +9 Targets (Death Knight Frost -> DKFrost)
 (8, 950251, 10),
 -- 900345 Frost Wyrm: Frozen Breath (Death Knight Frost -> DKFrost)
 (8, 950252, 10),
--- 900375 Scourge Strike: +50% Damage (Death Knight Unholy -> Unholy)
+-- 900375 Scourge Strike: +25% Damage (Death Knight Unholy -> Unholy)
 (9, 950253, 10),
 -- 900376 Scourge Strike: +9 Targets (Death Knight Unholy -> Unholy)
 (9, 950254, 10),
--- 900377 Death Coil: +50% Damage (Death Knight Unholy -> Unholy)
+-- 900377 Death Coil: +25% Damage (Death Knight Unholy -> Unholy)
 (9, 950255, 10),
 -- 900378 Death Coil: +9 Targets (Death Knight Unholy -> Unholy)
 (9, 950256, 10),
@@ -1105,11 +1105,11 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (9, 950258, 10),
 -- 900381 Corpse Explosion: Corpse Worms (Death Knight Unholy -> Unholy)
 (9, 950259, 10),
--- 900441 Stormstrike: +50% Damage (Shaman Enhancement -> Enhance)
+-- 900441 Stormstrike: +25% Damage (Shaman Enhancement -> Enhance)
 (11, 950260, 10),
 -- 900442 Stormstrike: +9 Targets (Shaman Enhancement -> Enhance)
 (11, 950261, 10),
--- 900443 Lava Lash: +50% Damage (Shaman Enhancement -> Enhance)
+-- 900443 Lava Lash: +25% Damage (Shaman Enhancement -> Enhance)
 (11, 950262, 10),
 -- 900444 Lava Lash: +9 Targets (Shaman Enhancement -> Enhance)
 (11, 950263, 10),
@@ -1139,9 +1139,9 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (25, 950275, 10),
 -- 900776 Ice Block: Detonation (Mage Frost -> MageFrost)
 (25, 950276, 10),
--- 900807 Curse of Agony: +50% Damage (Warlock Affliction -> Affli)
+-- 900807 Curse of Agony: +25% Damage (Warlock Affliction -> Affli)
 (26, 950277, 10),
--- 900808 Drain Life: +50% Damage (Warlock Affliction -> Affli)
+-- 900808 Drain Life: +25% Damage (Warlock Affliction -> Affli)
 (26, 950278, 10),
 -- 900809 Life Tap: Dark Tithe (Warlock Affliction -> Affli)
 (26, 950279, 10),
@@ -1149,13 +1149,13 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (26, 950280, 10),
 -- 900853 Shadow Cleave: Unlimited Targets (Warlock Demonology -> Demo)
 (27, 950281, 10),
--- 900854 Shadow Cleave: +50% Damage (Warlock Demonology -> Demo)
+-- 900854 Shadow Cleave: +25% Damage (Warlock Demonology -> Demo)
 (27, 950282, 10),
 -- 900855 Felhunter: Spell Shackles (Warlock Demonology -> Demo)
 (27, 950283, 10),
 -- 900857 Demon Charge: Shockwave (Warlock Demonology -> Demo)
 (27, 950284, 10),
--- 900878 Soul Fire: +50% Damage (Warlock Destruction -> Destro)
+-- 900878 Soul Fire: +25% Damage (Warlock Destruction -> Destro)
 (28, 950285, 10),
 -- 900879 Soul Fire: +9 Targets (Warlock Destruction -> Destro)
 (28, 950286, 10),
@@ -1169,15 +1169,15 @@ INSERT INTO `paragon_spec_spell_assign` (`specId`, `enchantmentId`, `weight`) VA
 (16, 950290, 10),
 -- 901010 Force of Nature: Star Owls (Druid Balance -> Balance)
 (16, 950291, 10),
--- 901042 Maul: +50% Damage (Druid Feral -> FeralTank)
+-- 901042 Maul: +25% Damage (Druid Feral -> FeralTank)
 (18, 950292, 10),
 -- 901043 Maul: +9 Targets (Druid Feral -> FeralTank)
 (18, 950293, 10),
--- 901057 Claw: +50% Damage (Druid Feral -> FeralDPS)
+-- 901057 Claw: +25% Damage (Druid Feral -> FeralDPS)
 (19, 950294, 10),
 -- 901058 Claw: +9 Targets (Druid Feral -> FeralDPS)
 (19, 950295, 10),
--- 901059 Shred: +50% Damage (Druid Feral -> FeralDPS)
+-- 901059 Shred: +25% Damage (Druid Feral -> FeralDPS)
 (19, 950296, 10),
 -- 901060 Shred: +9 Targets (Druid Feral -> FeralDPS)
 (19, 950297, 10);

@@ -453,7 +453,12 @@ for i = 1, PANEL_ROWS do
 			GameTooltip:SetInventoryItem("player", self.invSlot)
 		end
 		if self.isDuplicate then
-			GameTooltip:AddLine("Already active on another slot.", 1, 0.25, 0.25)
+			-- 900000-900005 = the stat passives: their copies add up, every other passive counts once
+			if self.spellId and self.spellId >= 900000 and self.spellId <= 900005 then
+				GameTooltip:AddLine("Also on another slot: the percentages add up.", 1, 0.82, 0)
+			else
+				GameTooltip:AddLine("Already active on another slot: this copy adds nothing.", 1, 0.25, 0.25)
+			end
 		end
 		GameTooltip:Show()
 	end)

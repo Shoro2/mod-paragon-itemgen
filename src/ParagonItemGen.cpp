@@ -29,7 +29,10 @@
 #include "DBCStores.h"
 #include "ObjectGuid.h"
 #include "SpellAuraEffects.h"
+#include "SpellInfo.h"
+#include "SpellMgr.h"
 #include <algorithm>
+#include <map>
 #include <random>
 #include <unordered_map>
 #include <vector>
@@ -60,6 +63,7 @@ static uint32 conf_CursedVisualKit = 5765;
 static bool   conf_CursedTalentBonus = true;
 static bool   conf_PassiveSpellEnable  = true;
 static float  conf_PassiveSpellChance  = 100.0f;
+static bool   conf_PassiveCopiesStack  = false; // true = the rule before 2026-12-30: every copy counts
 
 // ============================================================
 // Cursed chance: the Forgotten Talents bonus
@@ -1149,6 +1153,173 @@ bool ParagonItemGenRollCursedWithPassive(Player* player, Item* item, uint32 pass
 }
 
 // ============================================================
+// Several copies of one passive (the operator, 2026-12-30)
+// ============================================================
+// Slot 11 is an EQUIP_SPELL enchantment. The core casts its spell once per item, so N copies used to be N
+// auras: +20 % Strength multiplied with every copy, a class passive counted (and rolled its proc) N times.
+// The rule now:
+//   - the stat passives ADD UP: five times +20 % is +100 %, the all-stats passive included;
+//   - a class passive counts ONCE per character, whether worn on several items or learned in /spells.
+// The hooks below take slot 11 over from the core: ActivePassives remembers which equipped items carry a
+// passive in effect, and every change brings the auras in line with that list.
+
+namespace
+{
+    // Strength, Intellect, Agility, Spirit, Stamina: +20 % each (enchantments 950001-950005). The auras of
+    // these five carry the sum of all copies; the all-stats passive (950006, +10 %) is part of every sum.
+    constexpr uint32 SPELL_PASSIVE_STAT_FIRST = 900000;
+    constexpr uint32 SPELL_PASSIVE_STAT_LAST  = 900004;
+    constexpr uint32 SPELL_PASSIVE_ALL_STATS  = 900005;
+
+    struct ActivePassives : public DataMap::Base
+    {
+        std::map<ObjectGuid, uint32> spells; // equipped item -> the passive spell it carries
+    };
+
+    ActivePassives* GetActivePassives(Player* player)
+    {
+        return player->CustomData.GetDefault<ActivePassives>("ParagonActivePassives");
+    }
+
+    bool IsStatPassive(uint32 spellId)
+    {
+        return spellId >= SPELL_PASSIVE_STAT_FIRST && spellId <= SPELL_PASSIVE_ALL_STATS;
+    }
+
+    uint32 EnchantmentPassiveSpell(uint32 enchantId)
+    {
+        SpellItemEnchantmentEntry const* enchant = sSpellItemEnchantmentStore.LookupEntry(enchantId);
+        if (!enchant)
+            return 0;
+
+        for (uint8 i = 0; i < MAX_SPELL_ITEM_ENCHANTMENT_EFFECTS; ++i)
+            if (enchant->type[i] == ITEM_ENCHANTMENT_TYPE_EQUIP_SPELL)
+                return enchant->spellid[i];
+
+        return 0;
+    }
+
+    // The percentage one copy is worth (its spell's effect 0)
+    int32 StatPassiveAmount(uint32 spellId)
+    {
+        SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(spellId);
+        return spellInfo ? spellInfo->Effects[EFFECT_0].CalcValue() : 0;
+    }
+
+    void SyncStatPassives(Player* player)
+    {
+        std::unordered_map<uint32, int32> copies;
+        for (auto const& [itemGuid, spellId] : GetActivePassives(player)->spells)
+            if (IsStatPassive(spellId))
+                ++copies[spellId];
+
+        // An aura is replaced, not raised: the maximum health and mana dip in between and must not cost any
+        uint32 const health = player->GetHealth();
+        uint32 const mana = player->GetPower(POWER_MANA);
+
+        int32 const allStats = copies[SPELL_PASSIVE_ALL_STATS] * StatPassiveAmount(SPELL_PASSIVE_ALL_STATS);
+        for (uint32 spellId = SPELL_PASSIVE_STAT_FIRST; spellId <= SPELL_PASSIVE_STAT_LAST; ++spellId)
+        {
+            int32 percent = allStats + copies[spellId] * StatPassiveAmount(spellId);
+            AuraEffect const* current = player->GetAuraEffect(spellId, EFFECT_0);
+            if ((current ? current->GetAmount() : 0) == percent)
+                continue;
+
+            player->RemoveAurasDueToSpell(spellId);
+            if (percent)
+                player->CastCustomSpell(player, spellId, &percent, nullptr, nullptr, true);
+        }
+
+        if (player->GetHealth() < health)
+            player->SetHealth(health);
+        if (player->GetPower(POWER_MANA) < mana)
+            player->SetPower(POWER_MANA, mana);
+    }
+
+    void SyncClassPassive(Player* player, uint32 spellId)
+    {
+        // A copy learned in /spells is the one that counts: the items add nothing to it.
+        bool counted = player->HasSpell(spellId);
+        Item* candidate = nullptr;
+        for (auto const& [itemGuid, itemSpellId] : GetActivePassives(player)->spells)
+        {
+            if (itemSpellId != spellId)
+                continue;
+
+            if (player->GetOwnedAura(spellId, player->GetGUID(), itemGuid))
+            {
+                if (counted)
+                    player->RemoveAurasDueToItemSpell(spellId, itemGuid);
+                counted = true;
+            }
+            else if (!candidate)
+                candidate = player->GetItemByGuid(itemGuid);
+        }
+
+        if (!counted && candidate)
+            player->CastSpell(player, spellId, true, candidate);
+    }
+
+    void SyncPassive(Player* player, uint32 spellId)
+    {
+        if (IsStatPassive(spellId))
+            SyncStatPassives(player);
+        else
+            SyncClassPassive(player, spellId);
+    }
+
+    // An equipped item's slot 11 comes into effect (spellId) or goes out of effect (0)
+    void SetItemPassive(Player* player, ObjectGuid itemGuid, uint32 spellId)
+    {
+        std::map<ObjectGuid, uint32>& spells = GetActivePassives(player)->spells;
+        auto it = spells.find(itemGuid);
+        uint32 const previous = it != spells.end() ? it->second : 0;
+        if (previous == spellId)
+            return;
+
+        if (previous)
+        {
+            spells.erase(it);
+            player->RemoveAurasDueToItemSpell(previous, itemGuid);
+        }
+        if (spellId)
+            spells[itemGuid] = spellId;
+
+        if (previous)
+            SyncPassive(player, previous);
+        if (spellId)
+            SyncPassive(player, spellId);
+    }
+}
+
+int32 ParagonItemGenStatPassiveTotal(Player* player, uint32 index)
+{
+    AuraEffect const* effect = player->GetAuraEffect(SPELL_PASSIVE_STAT_FIRST + index, EFFECT_0);
+    return effect ? effect->GetAmount() : 0;
+}
+
+void ParagonItemGenGetWornPassives(Player* player, std::vector<ParagonWornPassive>& out)
+{
+    out.clear();
+    for (uint8 slot = EQUIPMENT_SLOT_START; slot < EQUIPMENT_SLOT_END; ++slot)
+    {
+        Item const* item = player->GetItemByPos(INVENTORY_SLOT_BAG_0, slot);
+        uint32 const enchantId = item ? item->GetEnchantmentId(EnchantmentSlot(PARAGON_SLOT_TALENT_SPELL)) : 0;
+        if (!ParagonItemGenIsPassiveEnchant(enchantId))
+            continue;
+
+        auto it = std::find_if(out.begin(), out.end(), [enchantId](ParagonWornPassive const& worn)
+        {
+            return worn.enchantmentId == enchantId;
+        });
+        if (it != out.end())
+            ++it->copies;
+        else
+            out.push_back({ enchantId, 1, conf_PassiveCopiesStack || IsStatPassive(EnchantmentPassiveSpell(enchantId)) });
+    }
+}
+
+// ============================================================
 // PlayerScript: Item acquisition and trade restriction hooks
 // ============================================================
 
@@ -1163,8 +1334,54 @@ public:
         PLAYERHOOK_ON_AFTER_STORE_OR_EQUIP_NEW_ITEM,
         PLAYERHOOK_ON_ADD_ITEM_BY_COMMAND,
         PLAYERHOOK_CAN_SET_TRADE_ITEM,
-        PLAYERHOOK_CAN_SEND_MAIL
+        PLAYERHOOK_CAN_SEND_MAIL,
+        PLAYERHOOK_CAN_APPLY_ENCHANTMENT,
+        PLAYERHOOK_ON_LEARN_SPELL,
+        PLAYERHOOK_ON_FORGOT_SPELL
     }) { }
+
+    // Slot 11 with a passive: this module decides which copies count, the core casts nothing (false)
+    bool OnPlayerCanApplyEnchantment(Player* player, Item* item, EnchantmentSlot slot, bool apply,
+        bool /*apply_dur*/, bool /*ignore_condition*/) override
+    {
+        if (conf_PassiveCopiesStack || slot != EnchantmentSlot(PARAGON_SLOT_TALENT_SPELL))
+            return true;
+
+        uint32 const enchantId = item->GetEnchantmentId(slot);
+        if (!ParagonItemGenIsPassiveEnchant(enchantId))
+            return true;
+
+        // like the core: a broken item gives nothing, and it can always be taken off
+        SetItemPassive(player, item->GetGUID(),
+            apply && !item->IsBroken() ? EnchantmentPassiveSpell(enchantId) : 0);
+        return false;
+    }
+
+    // A class passive learned (or dropped) in /spells while an item carries it too
+    void OnPlayerLearnSpell(Player* player, uint32 spellId) override
+    {
+        SyncLearnedPassive(player, spellId);
+    }
+
+    void OnPlayerForgotSpell(Player* player, uint32 spellId) override
+    {
+        SyncLearnedPassive(player, spellId);
+    }
+
+    static void SyncLearnedPassive(Player* player, uint32 spellId)
+    {
+        if (conf_PassiveCopiesStack)
+            return;
+
+        for (auto const& [itemGuid, itemSpellId] : GetActivePassives(player)->spells)
+        {
+            if (itemSpellId == spellId)
+            {
+                SyncPassive(player, spellId);
+                return;
+            }
+        }
+    }
 
     void OnPlayerLootItem(Player* player, Item* item, uint32 /*count*/, ObjectGuid /*lootguid*/) override
     {
@@ -1345,17 +1562,21 @@ public:
         conf_PassiveSpellEnable = sConfigMgr->GetOption<bool>("ParagonItemGen.PassiveSpell.Enable", true);
         conf_PassiveSpellChance = sConfigMgr->GetOption<float>("ParagonItemGen.PassiveSpell.Chance", 100.0f);
 
+        // Read once: the auras of online players follow the rule that applied when they equipped their items
+        if (!reload)
+            conf_PassiveCopiesStack = sConfigMgr->GetOption<bool>("ParagonItemGen.PassiveSpell.CopiesStack", false);
+
         LOG_INFO("module", "ParagonItemGen: Config loaded - Enable={}, OnLoot={}, OnCreate={}, OnQuest={}, OnVendor={}, "
             "Scaling={}, MinPLevel={}, MinIlvl={}, BlockTrade={}, BlockMail={}, "
             "QMult=[Uncommon={}, Rare={}, Epic={}, Legendary={}], "
             "CursedChance={} (switch), Level0={}%, Cap={}% at Paragon {}, CursedMult={}x, CursedVisual={}, CursedTalentBonus={}, "
-            "PassiveSpell={}, PassiveChance={}%",
+            "PassiveSpell={}, PassiveChance={}%, PassiveCopiesStack={}",
             conf_Enable, conf_OnLoot, conf_OnCreate, conf_OnQuest, conf_OnVendor,
             conf_ScalingFactor, conf_MinParagonLevel, conf_MinItemLevel, conf_BlockTrade, conf_BlockMail,
             conf_QualityMult[2], conf_QualityMult[3], conf_QualityMult[4], conf_QualityMult[5],
             conf_CursedChance, conf_CursedChanceLevel0, conf_CursedChanceCap, conf_CursedChanceCapLevel,
             conf_CursedMultiplier, conf_CursedVisualKit, conf_CursedTalentBonus,
-            conf_PassiveSpellEnable, conf_PassiveSpellChance);
+            conf_PassiveSpellEnable, conf_PassiveSpellChance, conf_PassiveCopiesStack);
     }
 };
 

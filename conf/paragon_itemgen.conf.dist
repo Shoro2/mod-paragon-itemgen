@@ -115,6 +115,13 @@ ParagonItemGen.PassiveSpell.Enable = 1
 # 100.0 = every item gets one, 50.0 = 50% chance, 0 = disabled
 ParagonItemGen.PassiveSpell.Chance = 100.0
 
+# What several copies of one passive do
+# 0 = the stat passives (+20% Strength, +10% All Stats ...) add up: five times +20% is +100%.
+#     Every other passive counts once per character, however many items carry it.
+# 1 = every copy counts for itself: stat passives multiply, procs roll once per copy
+# Read at startup only.
+ParagonItemGen.PassiveSpell.CopiesStack = 0
+
 ###############################################################################
 # CURSED ALTAR
 #

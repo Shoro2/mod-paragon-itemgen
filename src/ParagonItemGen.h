@@ -223,6 +223,21 @@ bool ParagonItemGenCheckAltarBind(Player* player, Item* item, uint32 passiveEnch
 // unequipped. Run ParagonItemGenCheckAltarBind first; this checks again.
 bool ParagonItemGenRollCursedWithPassive(Player* player, Item* item, uint32 passiveEnchantId);
 
+// One passive on the equipped items: how many copies are worn, and whether each copy counts (the stat
+// passives add up) or only one does (every class passive).
+struct ParagonWornPassive
+{
+    uint32 enchantmentId;
+    uint32 copies;
+    bool stacks;
+};
+
+void ParagonItemGenGetWornPassives(Player* player, std::vector<ParagonWornPassive>& out);
+
+// The percentage the stat passives give in total, from the aura in effect. `index` is the passive's order:
+// 0 Strength, 1 Intellect, 2 Agility, 3 Spirit, 4 Stamina.
+int32 ParagonItemGenStatPassiveTotal(Player* player, uint32 index);
+
 void AddParagonItemGenScripts();
 void AddParagonItemGenCommandScripts();
 void AddParagonItemGenNPCScripts();

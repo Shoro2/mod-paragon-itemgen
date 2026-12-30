@@ -78,7 +78,7 @@ local CLASS_SPECS = {
 	State
 ------------------------------------------------------------------------]]
 
-local data = { loaded = false, atAltar = false, essence = 0, materials = 0, classId = 0, sac = {}, tar = {}, pool = {} }
+local data = { loaded = false, atAltar = false, essence = 0, materials = 0, classId = 0, sac = {}, tar = {}, pool = {}, worn = {} }
 local building -- the data set being received (B ... E)
 local wantOpen = false
 local statusText, statusOk = "", true
@@ -813,6 +813,9 @@ bindHint:SetJustifyH("LEFT")
 local bindButton = FLUI.Button(bindPanel, "Bind", 150, 26)
 bindButton:SetPoint("BOTTOMRIGHT", 0, 12)
 
+-- A class passive counts once per character; only the stat passives add up (the server sends which are worn)
+local DUPLICATE_HINT = "You already wear this passive: a second copy adds nothing."
+
 StaticPopupDialogs["PARAGONALTAR_BIND"] = {
 	text = "Bind %s?\n\n%s\n\nThe item is re-rolled as a cursed item: its current Paragon enchantments are replaced.",
 	button1 = YES,
@@ -845,8 +848,11 @@ bindButton:SetScript("OnClick", function()
 	if not t or not p then return end
 	local _, name, link = ItemInfo(t)
 	pendingBind = { bag = t.bag, slot = t.slot, ench = p.ench }
-	StaticPopup_Show("PARAGONALTAR_BIND", link or name,
-		string.format("Passive: %s\nCost: %d Cursed Essence, %d Tainted Heartstones", PassiveName(p), t.cost, t.mat))
+	local details = string.format("Passive: %s\nCost: %d Cursed Essence, %d Tainted Heartstones", PassiveName(p), t.cost, t.mat)
+	if data.worn[p.ench] then
+		details = details .. "\n\n" .. COLOR_RED .. DUPLICATE_HINT .. "|r"
+	end
+	StaticPopup_Show("PARAGONALTAR_BIND", link or name, details)
 end)
 
 local function RefreshBind()
@@ -926,7 +932,11 @@ local function RefreshBind()
 		bindHint:SetText(COLOR_RED .. reason .. "|r")
 		bindButton:Disable()
 	else
-		bindHint:SetText(COLOR_GREY .. "Re-rolls the item as a cursed item (150% stats, soulbound).|r")
+		if data.worn[p.ench] then
+			bindHint:SetText(COLOR_RED .. DUPLICATE_HINT .. "|r")
+		else
+			bindHint:SetText(COLOR_GREY .. "Re-rolls the item as a cursed item (150% stats, soulbound).|r")
+		end
 		bindButton:Enable()
 	end
 end
@@ -998,7 +1008,7 @@ local function OnMessage(message)
 			essence = tonumber(f[2]) or 0,
 			classId = tonumber(f[3]) or 0,
 			materials = tonumber(f[4]) or 0,
-			sac = {}, tar = {}, pool = {},
+			sac = {}, tar = {}, pool = {}, worn = {},
 		}
 	elseif kind == "S" and building then
 		Append(building.sac, ParseRecords(body, function(f)
@@ -1022,6 +1032,10 @@ local function OnMessage(message)
 				unlocked = f[4] == "1", retired = f[5] == "1", name = f[6],
 			}
 		end))
+	elseif kind == "W" and building then
+		for _, ench in ipairs(ParseRecords(body, function(f) return tonumber(f[1]) end)) do
+			building.worn[ench] = true
+		end
 	elseif kind == "E" then
 		if building then
 			data = building

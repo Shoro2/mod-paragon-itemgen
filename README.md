@@ -23,6 +23,7 @@ Stats are written into the free `PROP_ENCHANTMENT_SLOT_0..4` and stay on the ite
 - **Trade and mail restriction**: items can only go to recipients with an equal or higher Paragon level.
 - **AIO tooltips**: the server pushes per-item slot data to the client, so inventory and equipment tooltips show the bonuses without a client DBC patch.
 - **Spec-aware passives** for cursed items, chosen at the "Paragon Artificer" NPC.
+- **Copies of a passive**: the stat passives (+20 % of one stat, +10 % of all) add up over the worn items; every other passive counts once per character, even when it is learned as a class spell as well. `.paragon info` lists the worn passives and their totals; `ParagonItemGen.PassiveSpell.CopiesStack = 1` makes every copy count for itself.
 
 ## Requirements
 
@@ -54,6 +55,7 @@ Stats are written into the free `PROP_ENCHANTMENT_SLOT_0..4` and stay on the ite
 - `ParagonItemGen.CursedChance` (percent), `CursedMultiplier`, `CursedVisualKit`, `CursedTalentBonus`.
 - `ParagonItemGen.BlockTrade`, `BlockMail` - transfer restrictions.
 - `ParagonItemGen.PassiveSpell.Enable`, `PassiveSpell.Chance` - passive spell on slot 11.
+- `ParagonItemGen.PassiveSpell.CopiesStack` - what several copies of one passive do (0 = stat passives add up, the others count once; read at startup).
 
 ## Usage
 

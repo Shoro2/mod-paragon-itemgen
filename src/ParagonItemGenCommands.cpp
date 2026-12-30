@@ -12,6 +12,7 @@
 #include "Player.h"
 #include "DatabaseEnv.h"
 #include "CharacterDatabase.h"
+#include <array>
 
 using namespace Acore::ChatCommands;
 
@@ -176,6 +177,27 @@ static bool HandleParagonInfoCommand(ChatHandler* handler, Tail /*args*/)
     {
         handler->PSendSysMessage("  Talent Spec: |cffff0000Not set|r — visit the Paragon Artificer NPC!");
     }
+
+    // The passives worn and what they give right now (read from the auras, not from the items)
+    std::vector<ParagonWornPassive> worn;
+    ParagonItemGenGetWornPassives(player, worn);
+    for (ParagonWornPassive const& passive : worn)
+    {
+        uint32 const spellId = ParagonItemGenPassiveSpell(passive.enchantmentId);
+        if (passive.stacks)
+            handler->PSendSysMessage("  Passive: |cffffffff{}|r worn {}x, copies add up",
+                ParagonItemGenPassiveName(passive.enchantmentId), passive.copies);
+        else
+            handler->PSendSysMessage("  Passive: |cffffffff{}|r worn {}x, counts {}x",
+                ParagonItemGenPassiveName(passive.enchantmentId), passive.copies,
+                player->GetOwnedAuras().count(spellId));
+    }
+
+    static constexpr std::array<char const*, 5> STAT_NAMES =
+        { "Strength", "Intellect", "Agility", "Spirit", "Stamina" };
+    for (uint32 i = 0; i < STAT_NAMES.size(); ++i)
+        if (int32 percent = ParagonItemGenStatPassiveTotal(player, i))
+            handler->PSendSysMessage("  Passives in total: |cffffffff+{}% {}|r", percent, STAT_NAMES[i]);
 
     return true;
 }

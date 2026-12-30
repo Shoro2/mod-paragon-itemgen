@@ -20,7 +20,7 @@ Specifically, up to 4 stats + 1 optional special slot are written into `PROP_ENC
 | 8 | Main stat (Str/Agi/Int/Spi) | player choice via `.paragon stat <name>` |
 | 9 | Combat rating 1 | role pool, random |
 | 10 | Combat rating 2 | role pool, no duplicate of slot 9 |
-| 11 | Passive spell or "Cursed" marker | only on cursed items |
+| 11 | Passive spell or "Cursed" marker | only on cursed items; applied by this module, not by the core (`OnPlayerCanApplyEnchantment`): stat passives add up in one aura per stat, a class passive counts once per character |
 
 ## Role in the overall project
 

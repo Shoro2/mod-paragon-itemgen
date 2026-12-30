@@ -325,6 +325,15 @@ namespace
         }
         SendRecords(player, 'P', passives);
 
+        // Class passives this character already has on: a further copy adds nothing, the bind panel says so
+        std::vector<ParagonWornPassive> worn;
+        ParagonItemGenGetWornPassives(player, worn);
+        std::vector<std::string> single;
+        for (ParagonWornPassive const& passive : worn)
+            if (!passive.stacks)
+                single.push_back(Acore::StringFormat("{}", passive.enchantmentId));
+        SendRecords(player, 'W', single);
+
         SendAddon(player, "E");
     }
 

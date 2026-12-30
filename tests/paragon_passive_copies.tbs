@@ -1,0 +1,141 @@
+# mod-paragon-itemgen: several copies of one passive (operator 2026-12-30, share-public
+# module-repos/mod-paragon-itemgen/log.md). The stat passives add up (950001 +20 % Strength twice and 950006
+# +10 % all stats = +50 % Strength, not 1.2 x 1.2 x 1.1); a class passive counts once, however many items carry
+# it or whether it is learned in /spells as well. A warrior binds six passives at the Cursed Altar to six plain
+# rares and puts them on one after the other; ".paragon info" reads the totals from the auras in effect.
+# Bag positions: the backpack holds the hearthstone in slot 1, the six rares land in slots 2-7.
+name    Paragon item gen - copies of a passive: stat passives add up, class passives count once
+timeout 180s
+
+bot q warrior slot=25 paragon=50
+
+place 0 -8828.0 647.0 94.3 0
+require q alive
+do q destroy 37135
+do q destroy 37635
+do q destroy 37801
+do q destroy 37688
+do q destroy 37712
+do q destroy 37671
+do q destroy 920300
+do q destroy 920301
+as q .paragon role dps
+as q .paragon stat strength
+wait 2s
+pick artificer creature:900100 near q
+require artificer exists
+do q goto -8823.0 640.0 94.2
+wait 1s
+do q gossip artificer option 1
+expect output has Spec set to
+wait 2s
+
+do gm target q
+as gm .unlearn 900105
+as gm .additem 37135 1
+as gm .additem 37635 1
+as gm .additem 37801 1
+as gm .additem 37688 1
+as gm .additem 37712 1
+as gm .additem 37671 1
+as gm .additem 920300 180
+as gm .additem 920301 12
+as gm .paragon altar unlock 950001
+as gm .paragon altar unlock 950005
+as gm .paragon altar unlock 950006
+as gm .paragon altar unlock 950012
+wait 1s
+
+place 736 506.0 533.8 1212.89 3.14
+require q map 736
+as q .paragon altar bind 0 2 950001
+expect output has is bound to
+as q .paragon altar bind 0 3 950001
+expect output has is bound to
+as q .paragon altar bind 0 4 950006
+expect output has is bound to
+as q .paragon altar bind 0 5 950012
+expect output has is bound to
+as q .paragon altar bind 0 6 950012
+expect output has is bound to
+as q .paragon altar bind 0 7 950005
+expect output has is bound to
+
+log Stat passives: +20 %, a second copy makes +40 %, all stats +10 % makes +50 % Strength and +10 % of the rest
+do q equip 37135
+as q .paragon info
+expect output has in total: |cffffffff+20% Strength|r
+do q equip 37635
+as q .paragon info
+expect output has worn 2x, copies add up
+expect output has in total: |cffffffff+40% Strength|r
+do q equip 37801
+as q .paragon info
+expect output has in total: |cffffffff+50% Strength|r
+expect output has in total: |cffffffff+10% Intellect|r
+expect output has in total: |cffffffff+10% Agility|r
+expect output has in total: |cffffffff+10% Stamina|r
+do q equip 37671
+as q .paragon info
+expect output has in total: |cffffffff+30% Stamina|r
+expect output has in total: |cffffffff+50% Strength|r
+
+log A class passive counts once: Critical Execution on the legs, then on the feet as well
+do q equip 37688
+as q .paragon info
+expect output has worn 1x, counts 1x
+expect q aura 900105
+do q equip 37712
+as q .paragon info
+expect output has worn 2x, counts 1x
+
+log Learned in /spells as well: still once - and forgotten again: the item's copy is back
+do gm target q
+as gm .learn 900105
+wait 500ms
+as q .paragon info
+expect output has worn 2x, counts 1x
+as gm .unlearn 900105
+wait 500ms
+as q .paragon info
+expect output has worn 2x, counts 1x
+
+log The same after a relog
+do q relog
+waitfor q exists timeout 20s
+wait 2s
+as q .paragon info
+expect output has in total: |cffffffff+50% Strength|r
+expect output has in total: |cffffffff+30% Stamina|r
+expect output has worn 2x, counts 1x
+
+log Taken off: the other pair takes over, the sum shrinks, the last copy takes the aura with it
+do q destroy 37688
+as q .paragon info
+expect output has worn 1x, counts 1x
+do q destroy 37712
+expect q noaura 900105
+do q destroy 37635
+as q .paragon info
+expect output has in total: |cffffffff+30% Strength|r
+do q destroy 37801
+as q .paragon info
+expect output has in total: |cffffffff+20% Strength|r
+expect output lacks % Intellect
+expect output has in total: |cffffffff+20% Stamina|r
+do q destroy 37135
+as q .paragon info
+expect output lacks % Strength|r
+expect q noaura 900000
+
+cleanup
+do gm target q
+as gm .unlearn 900105
+do q destroy 37135
+do q destroy 37635
+do q destroy 37801
+do q destroy 37688
+do q destroy 37712
+do q destroy 37671
+do q destroy 920300
+do q destroy 920301
