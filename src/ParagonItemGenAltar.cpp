@@ -413,7 +413,7 @@ namespace
                 return;
 
             uint32 const enchantId = SlotElevenEnchant(item);
-            if (enchantId == PARAGON_ENCHANT_CURSED_ID || ParagonItemGenIsPassiveEnchant(enchantId))
+            if (SacrificeValue(proto) && (enchantId == PARAGON_ENCHANT_CURSED_ID || ParagonItemGenIsPassiveEnchant(enchantId)))
                 handler->PSendSysMessage("[Cursed Altar] sacrifice bag {} slot {}: item {} enchant {}{}", bag, slot,
                     item->GetEntry(), enchantId, collection.count(enchantId) ? " (known)" : "");
             if (ParagonItemGenIsEligibleItem(item))
